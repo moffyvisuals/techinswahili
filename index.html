@@ -952,6 +952,16 @@ img,svg,a{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .sdc{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 0 1rem;padding:1rem}
 .sdc>div{flex:1;min-width:0}.sdc b{font-size:1rem}.sdc p{line-height:1.45}.sdc .btn{white-space:nowrap}
 @media(max-width:420px){.sdc{flex-direction:column;align-items:stretch;gap:.8rem}.sdc .btn{text-align:center;padding:.7rem 1rem}}
+
+/* ---- v5.1.80: Listen + post options ---- */
+.lsi{display:contents}
+.rb[data-ls] svg{stroke-width:1}.rb[data-ls].on{color:var(--ac)}.rb[data-ls].on svg{fill:var(--ac);stroke:var(--ac)}
+.rail .rb[data-ls]{margin-top:.1rem}
+.fu .fmo{margin-left:auto;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;background:#0000004d;color:#fff;border:0}.fu .fmo svg{fill:none;stroke:#fff;stroke-width:2}
+button.plo{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.plo .plt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}.plo .plt small{color:var(--mu);font-size:.8rem;font-weight:500}
+button.plo.d .pli{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
+.ab button[data-ls].on svg{fill:var(--ac);stroke:var(--ac)}
+.ab{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -1126,7 +1136,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.79";
+const APP_VERSION="5.1.80";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1217,7 +1227,7 @@ ${[0,Math.floor((R-1)/2),R-1].map(k=>`<text x="${P[k][0]}" y="${H-6}" font-size=
 <p class="insft">Views count each visit once per visitor session.<br>Figures come from your database as of now.</p>`}
 let cs=null,pk2=null;
 const AMI={clock:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',eye:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
-const abar=(k,x,u)=>{const A=k==="a",on=u&&x.likes.includes(u.id),sv=u&&x.saves.includes(u.id);return`<div class="ab"><button class="${on?"on":""}${on&&pk2===x.id?" pop":""}" onclick="${A?"likeA":"likeD"}('${x.id}')" aria-label="Like">${I("heart",22)}<span>${x.likes.length}</span></button><button class="${sv?"on":""}" onclick="${A?"saveA":"saveD"}('${x.id}')" aria-label="Save">${I("bookmark",22)}<span>${sv?"Saved":"Save"}</span></button><button onclick="shareP('${A?"a":"d"}','${x.id}')" aria-label="Share">${I("share",22)}<span>Share</span></button></div>`};
+const abar=(k,x,u)=>{const A=k==="a",on=u&&x.likes.includes(u.id),sv=u&&x.saves.includes(u.id);return`<div class="ab"><button class="${on?"on":""}${on&&pk2===x.id?" pop":""}" onclick="${A?"likeA":"likeD"}('${x.id}')" aria-label="Like">${I("heart",22)}<span>${x.likes.length}</span></button><button class="${sv?"on":""}" onclick="${A?"saveA":"saveD"}('${x.id}')" aria-label="Save">${I("bookmark",22)}<span>${sv?"Saved":"Save"}</span></button><button onclick="shareP('${A?"a":"d"}','${x.id}')" aria-label="Share">${I("share",22)}<span>Share</span></button>${lsBtn(A?"a":"d",x.id,22,"")}</div>`};
 const cmb=(k,x)=>{const L=k==="a"?x.comments:x.replies,t=L.filter(c=>!c.p).sort((a,b)=>b.likes.length-a.likes.length)[0];return`<button class="cbar" onclick="cmOpen('${k}','${x.id}')" aria-label="Open comments"><span class="cbh"><b>Comments</b><em>${L.length}</em></span><span class="cpv">${t?av(t.uid,24)+`<span class="cpt">${esc(t.text.slice(0,80))}</span>`:`<span class="cpt">Be the first to comment</span>`}</span></button>`};
 const cmObj=()=>cs&&(cs.k==="a"?db.articles:db.discs).find(x=>x.id===cs.id);
 let cmF=null,cmS=null;
@@ -1516,7 +1526,7 @@ function fstab(l){const key=i=>i.k+":"+i.x.id,o=FOR[fv];if(o){const pos=new Map(
 /* mobile feed: random order, never ranked by likes or views. A new random order is made on refresh. */
 const FO=()=>{try{return localStorage.getItem(K+"fo")||""}catch(e){return""}};
 /* feed order is the reader's choice: "rand" (default on phones) or "new" (chronological). Desktop keeps its ranked home until they pick one. */
-function forder(l){const m=FO();if(m==="new")return l.slice().sort((p,q)=>q.x.date.localeCompare(p.x.date));if(m==="rand"||!isD()){l=l.slice();l.forEach(i=>{if(!SHK.has(i.x.id))SHK.set(i.x.id,Math.random())});const tp=fv==="fy"?lsGet("tis-topics",[]).map(nc):[],w=i=>SHK.get(i.x.id)*(tp.length&&catsOf(i.x).some(k=>tp.includes(k))?.45:1);l.sort((p,q)=>w(p)-w(q));return fstab(l)}return null}
+function forder(l){const m=FO();if(m==="new")return l.slice().sort((p,q)=>q.x.date.localeCompare(p.x.date));if(m==="rand"||!isD()){l=l.slice();l.forEach(i=>{if(!SHK.has(i.x.id))SHK.set(i.x.id,Math.random())});const tp=fv==="fy"?lsGet("tis-topics",[]).map(nc):[],ls2=lsGet("tis-less",[]),w=i=>SHK.get(i.x.id)*(tp.length&&catsOf(i.x).some(k=>tp.includes(k))?.45:1)*(ls2.length&&catsOf(i.x).some(k=>ls2.includes(k))?2.2:1);l.sort((p,q)=>w(p)-w(q));return fstab(l)}return null}
 function fitems(){return forder(fitemsB(1e4)).slice(0,40)}
 const SHUF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
 const thMode=()=>{let t=S().theme||"dark";try{t=localStorage.getItem(K+"t")||t}catch(e){}return t};
@@ -1524,8 +1534,9 @@ const thb=(v,ic)=>`<button class="${thMode()===v?"on":""}" onclick="setTheme('${
 const fob=v=>`<button class="${(FO()||(isD()?"rec":"rand"))===v?"on":""}" onclick="feedSet('${v}')" aria-label="${v==="new"?"Newest first":v==="rand"?"Random order":"Recommended"}">${v==="new"?I("clock",18):v==="rand"?SHUF:I("heart",18)}</button>`;
 function feedSet(m){try{m==="rec"?localStorage.removeItem(K+"fo"):localStorage.setItem(K+"fo",m)}catch(e){}FOR={};SHK=new Map;try{moreRender()}catch(e){}chrome();if(document.body.classList.contains("mo")){window.FDIRTY=1;return}const h=(location.hash||"#/").slice(2).split("?")[0].split("/")[0];if(!h||h==="home")route()}
 function fitemsB(N){const m=me(),a=pub().map(x=>({k:"a",x})),d=db.discs.map(x=>({k:"d",x}));let l=fv==="ar"?a:fv==="tn"?a.filter(i=>catsOf(i.x).includes("Tech News")):fv==="cm"?d:[...a,...d];
+{const hid=lsGet("tis-hid",[]);if(hid.length)l=l.filter(i=>!hid.includes(i.x.id))}
 if(fv==="fl"){const fo=m?db.users.filter(u=>(u.followers||[]).includes(m.id)).map(u=>u.id):[];l=l.filter(i=>fo.includes(i.k==="a"?i.x.author:i.x.uid))}
-if(fv==="fy"){const tp=lsGet("tis-topics",[]).map(nc),sc=i=>{const x=i.x,n=x.likes.length+(i.k==="a"?x.comments.length:x.replies.length)*2,age=(Date.now()-new Date(x.date))/864e5;return(catsOf(x).some(k=>tp.includes(k))?50:0)+n*3+(x.views||0)/20-age*.8};return l.sort((p,q)=>sc(q)-sc(p)).slice(0,N||40)}
+if(fv==="fy"){const tp=lsGet("tis-topics",[]).map(nc),sc=i=>{const x=i.x,n=x.likes.length+(i.k==="a"?x.comments.length:x.replies.length)*2,age=(Date.now()-new Date(x.date))/864e5;return(catsOf(x).some(k=>tp.includes(k))?50:0)-(catsOf(x).some(k=>lsGet("tis-less",[]).includes(k))?40:0)+n*3+(x.views||0)/20-age*.8};return l.sort((p,q)=>sc(q)-sc(p)).slice(0,N||40)}
 return l.sort((p,q)=>q.x.date.localeCompare(p.x.date)).slice(0,N||40)}
 const cutw=(t,n)=>{t=String(t||"");if(t.length<=n)return t;const c=t.slice(0,n),i=c.lastIndexOf(" ");return(i>n*.6?c.slice(0,i):c).replace(/[\s,.;:!?\-]+$/,"")};
 const fdesc=b=>{b=String(b||"").trim();const m=b.match(/^(.{20,90}?[.!?])(\s|$)/);if(m)return m[1];return b.length>90?b.slice(0,90).replace(/\s+\S*$/,"")+"\u2026":b};
@@ -1533,13 +1544,13 @@ const fposter=(x,href)=>{const T=String(x.title||""),n=[...T].length,k=n<=24?14:
 function fslide(i){const A=i.k==="a",x=i.x,uid=A?x.author:x.uid,u=U(uid),m=me(),on=m&&x.likes.includes(m.id),sv=m&&x.saves.includes(m.id),n=A?x.comments.length:x.replies.length,
 fo=m&&(u.followers||[]).includes(m.id),canF=uid!=="seed"&&(!m||m.id!==uid)&&!fo,href="#/"+(A?"article/":"disc/")+x.id,body=A?mdText(x.body).slice(0,400):x.body;
 return`<section class="fs${A&&!x.img?" nt":""}"><div class="fc"><div class="fbg" onclick="ftap(event,'${i.k}','${x.id}')">${A&&!x.img?fposter(x,href):art(x.cat)}${x.img?`<img class="fbb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" aria-hidden="true" onerror="this.remove()"><img class="fff" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>
-<div class="fi"><div class="fu">${ulink(uid,"@"+esc(u.user))}${vb(u)}<span class="meta">· ${ago(x.date)}</span></div><a href="${href}"><div class="ft">${esc(x.title)}</div><div class="fb2">${esc(cutw(body,170))}${body.length>170?"… <b>more</b>":""}</div></a>${catTag(x.cats||x.cat)}</div></div>
+<div class="fi"><div class="fu">${ulink(uid,"@"+esc(u.user))}${vb(u)}<span class="meta">· ${ago(x.date)}</span><button type="button" class="fmo" onclick="fMore('${i.k}','${x.id}')" aria-label="More options">${I("dots",22)}</button></div><a href="${href}"><div class="ft">${esc(x.title)}</div><div class="fb2">${esc(cutw(body,170))}${body.length>170?"… <b>more</b>":""}</div></a>${catTag(x.cats||x.cat)}</div></div>
 <div class="rail"><div class="ra">${ulink(uid,av(uid,48))}${canF?`<button class="fp" onclick="follow('${uid}')" aria-label="Follow">+</button>`:""}</div>
 <button class="rb ${on?"on":""}${on&&pk2===x.id?" pop":""}" onclick="${A?"likeA":"likeD"}('${x.id}')" aria-label="Like">${I("heart",34)}<span>${x.likes.length}</span></button>
 <button class="rb" onclick="cmOpen('${i.k}','${x.id}')" aria-label="Comments">${I("chat",34)}<span>${n}</span></button>
 <button class="rb ${sv?"on":""}" onclick="${A?"saveA":"saveD"}('${x.id}')" aria-label="Save">${I("bookmark",34)}<span>${x.saves.length}</span></button>
 <button class="rb" onclick="wa('${x.id}','${A?"article":"disc"}')" aria-label="Share">${I("share",34)}<span>Share</span></button>
-<img class="dsk" src="${esc(L())}" alt=""></div></section>`}
+${lsBtn(i.k,x.id,34,"rb")}</div></section>`}
 function ftap(e,k,id){const t=Date.now();if(t-lt<320&&ltid===id){lt=0;const x=(k==="a"?db.articles:db.discs).find(y=>y.id===id),m=me(),el=e.currentTarget,r=el.getBoundingClientRect(),b=document.createElement("div");
 b.className="burst";b.innerHTML=I("heart",96);b.style.left=(e.clientX-r.left-48)+"px";b.style.top=(e.clientY-r.top-48)+"px";el.appendChild(b);setTimeout(()=>b.remove(),700);
 if(!m)need();else if(!x.likes.includes(m.id))setTimeout(()=>(k==="a"?likeA:likeD)(id),500)}else{lt=t;ltid=id}}
@@ -1907,6 +1918,35 @@ function adCsv(kind){const q=x=>'"'+String(x??"").replace(/"/g,'""')+'"',R=kind=
 const b=new Blob(["﻿"+R.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`tech-in-swahili-${kind}-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 async function adAnn(clear){if(!isAdmin())return;const t=clear?"":$("#annt").value.trim();if(!clear&&!t)return toast("Write the announcement first");const ns=Object.assign({},db.set,{banner:t,bannerOn:clear?0:1,bannerId:String(Date.now())});if(!await upd("site_settings",{data:ns},"id",1))return;db.set=ns;logA(`${me().user} ${clear?"removed the announcement":"published an announcement"}`);applySet();toast(clear?"Announcement removed":"Announcement published");rerender()}
 function bnX(){lsSet("tis-bn",S().bannerId||S().banner);chrome()}
+
+/* ===== v5.1.80: Listen (read aloud) and the post options menu ===== */
+const LSP='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.2 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2"/>',LST='<rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/>';
+const lsIc=(on,z)=>`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on?LST:LSP}</svg>`;
+const LS={id:null,n:0,q:[],t:0};
+const lsBtn=(k,id,z,c)=>{const on=LS.id===id;return`<button type="button" class="${c}${on?" on":""}" data-ls="${id}" onclick="lsPlay('${k}','${id}')" aria-label="Listen"><i class="lsi">${lsIc(on,z)}</i><span class="lsl">${on?"Stop":"Listen"}</span></button>`};
+function lsUi(){document.querySelectorAll("[data-ls]").forEach(b=>{const on=b.dataset.ls===LS.id,sv=b.querySelector("svg"),z=sv?sv.getAttribute("width"):22;b.classList.toggle("on",on);b.querySelector(".lsi").innerHTML=lsIc(on,z);b.querySelector(".lsl").textContent=on?"Stop":"Listen"})}
+function lsStop(){LS.n++;LS.id=null;try{speechSynthesis.cancel()}catch(e){}lsUi()}
+function lsChunks(t){const out=[];String(t).split(/(?<=[.!?…])\s+|\n+/).forEach(x=>{x=x.trim();while(x.length>220){let i=x.lastIndexOf(" ",220);if(i<80)i=220;out.push(x.slice(0,i));x=x.slice(i).trim()}if(x)out.push(x)});return out}
+function lsPlay(k,id){if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance)return toast("Listening is not supported on this browser");
+if(LS.id===id)return lsStop();lsStop();const x=(k==="d"?db.discs:db.articles).find(y=>y.id===id);if(!x)return;
+const txt=x.title+". "+(k==="d"?String(x.body||"").replace(/\s+/g," "):mdText(x.body)),q=lsChunks(txt.replace(/https?:\/\/\S+/g," ")).slice(0,200);if(!q.length)return;
+let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+const v=vs.find(z=>/^sw([-_]|$)/i.test(z.lang));if(!v&&vs.length)toast("No Swahili voice found on this phone. Add one in Settings > Text-to-speech.");
+const me2=++LS.n;LS.id=id;lsUi();
+const go=i=>{if(LS.n!==me2)return;if(i>=q.length){LS.id=null;lsUi();return}const u=new SpeechSynthesisUtterance(q[i]);u.lang=v?v.lang:"sw-KE";if(v)u.voice=v;u.rate=.95;u.onend=()=>go(i+1);u.onerror=e=>{if(LS.n===me2&&e.error!=="interrupted"&&e.error!=="canceled"){lsStop();toast("Could not read this aloud")}};speechSynthesis.speak(u)};
+go(0)}
+addEventListener("hashchange",lsStop);addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
+document.addEventListener("scroll",ev=>{if(!LS.id||!ev.target||ev.target.id!=="feed")return;clearTimeout(LS.t);LS.t=setTimeout(()=>{const b=document.querySelector(`[data-ls="${LS.id}"]`);if(!b)return lsStop();const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)lsStop()},250)},true);
+const cpLink=async(k,id)=>{const u=location.origin+"/"+(k==="d"?"d/":"a/")+id;try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){prompt("Copy this link",u)}};
+function fMore(k,id){const A=k==="a",x=(A?db.articles:db.discs).find(y=>y.id===id);if(!x)return;pkClose(1);const uid=A?x.author:x.uid,m=me(),cat=catsOf(x)[0]||"",hid=lsGet("tis-hid",[]),
+e=document.createElement("div");e.id="pk";e.className="cxs";e.onclick=ev=>{if(ev.target===e)pkClose()};
+const r=(fn,ic,t,d,c)=>`<button type="button" class="plo${c?" "+c:""}" onclick="${fn}"><span class="pli">${I(ic,22)}</span><span class="plt"><b>${t}</b>${d?`<small>${d}</small>`:""}</span></button>`;
+e.innerHTML=`<div class="cxb plb" role="dialog" aria-modal="true" aria-label="Post options"><div class="cxg"></div><div class="cxh"><b>Post options</b><button type="button" onclick="pkClose()" aria-label="Close">${I("x",22)}</button></div><div class="plw">${r(`pkClose(1);cpLink('${k}','${id}')`,"copy","Copy link","Share it anywhere")+r(`fHide('${k}','${id}')`,"eye","Not interested",cat?`Hide this post and show fewer in ${esc(cat)}`:"Hide this post")+(m&&uid!==cur?r(`pkClose(1);rep('${A?"article":"discussion"}','${id}')`,"flag","Report","Spam, scam or something wrong"):"")+(uid&&uid!=="seed"&&uid!==cur?r(`pkClose(1);blockU('${uid}')`,"ban","Block @"+esc(U(uid).user),"You will stop seeing their posts","d"):"")+(hid.length?r("fUnhide()","clock","Show hidden posts again",hid.length+" hidden on this phone"):"")}</div></div>`;
+document.body.appendChild(e);document.body.style.overflow="hidden"}
+function fHide(k,id){const x=(k==="a"?db.articles:db.discs).find(y=>y.id===id),h=lsGet("tis-hid",[]);if(!h.includes(id))h.unshift(id);lsSet("tis-hid",h.slice(0,300));
+const c=x&&catsOf(x)[0];if(c){const l=lsGet("tis-less",[]);if(!l.includes(c)){l.push(c);lsSet("tis-less",l.slice(-8))}}
+pkClose(1);toast("Got it. You will see fewer posts like this");FOR={};if(LS.id===id)lsStop();route()}
+function fUnhide(){lsSet("tis-hid",[]);lsSet("tis-less",[]);pkClose(1);toast("Hidden posts are back");FOR={};route()}
 
 /* ===== v3: language, topics, notifications, offline ===== */
 let OFF=0;
