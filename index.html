@@ -675,6 +675,26 @@ header .mb{margin-right:-.4rem}
 .chn svg,.chz i svg{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.15em}
 .sge svg{width:1.1em;height:1.1em;vertical-align:-.15em}
 /* v5.1.71 admin: categories + legal */
+/* v5.1.74 settings redesign */
+.wide.sf{max-width:780px}
+.adts .adt{flex-direction:column;gap:.28rem;padding:.6rem .15rem .5rem;border-radius:16px;font-size:.68rem;line-height:1;border:1px solid transparent}.adts .adt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adts .adt svg{width:21px;height:21px}
+.sfh{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.sfh h1{margin:0}.sfh .meta{margin:.2rem 0 0}
+.sfh a{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem .9rem;border:1px solid var(--bd);border-radius:999px;font-weight:600;font-size:.85rem;color:var(--tx);text-decoration:none;flex:none}.sfh a svg{transform:rotate(180deg)}
+.stabs{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem .1rem .9rem;margin:0 -.1rem;scrollbar-width:none}.stabs::-webkit-scrollbar{display:none}
+.stabs button{display:inline-flex;align-items:center;gap:.45rem;flex:none;padding:.55rem .95rem;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);font-weight:600;font-size:.88rem;white-space:nowrap}
+.stabs button.on{background:var(--ac);color:var(--on);border-color:transparent}.stabs button svg{width:18px;height:18px}
+.sp{display:none}.sp.on{display:block;animation:spin .22s ease}@keyframes spin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sc{margin-bottom:1rem;padding:1.15rem}.sc>header h2{margin:0;font-size:1.08rem}.sc>header p{margin:.25rem 0 .9rem;color:var(--mu);font-size:.86rem;line-height:1.4}
+.sc label:not(.swr){display:block;font-weight:600;font-size:.88rem;margin:.8rem 0 .3rem}.sc .sg2 label:first-child,.sc>header+label{margin-top:0}
+.sc small.hint{display:block;color:var(--mu);font-size:.78rem;margin-top:.3rem}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}@media(max-width:560px){.sg2{grid-template-columns:1fr}}
+.swr{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;border-top:1px solid var(--bd);cursor:pointer;font-weight:600;font-size:.92rem;margin:0}.sc>header+.swr{border-top:0}
+.swr small{display:block;color:var(--mu);font-weight:400;font-size:.78rem;margin-top:.15rem;line-height:1.35}
+.swr input.sw{-webkit-appearance:none;appearance:none;width:46px;height:28px;min-width:46px;padding:0;margin:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--tx) 22%,transparent);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.swr input.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.swr input.sw:checked{background:var(--ac)}.swr input.sw:checked::after{transform:translateX(18px)}
+.sbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem .65rem .65rem 1rem;margin-top:.4rem;border:1px solid var(--bd);border-radius:18px;background:color-mix(in srgb,var(--sf) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:5;font-size:.85rem;color:var(--mu)}
+.sf[data-t=content] .sbar,.sf[data-t=safety] .sbar,.sf[data-t=data] .sbar{display:none}
 pre.wdsql{white-space:pre-wrap;word-break:break-word;font-size:.72rem;max-height:240px;overflow:auto;background:color-mix(in srgb,var(--tx) 6%,transparent);padding:.7rem;border-radius:10px;margin-top:.6rem}
 .cer{display:flex;align-items:center;gap:.45rem;padding:.5rem 0;border-top:1px solid var(--bd)}.cer .cen{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cer input[type=color]{width:38px;height:38px;padding:2px;margin:0;flex:none}.cer .g{flex:none;margin:0}.cer .ib{width:38px;height:38px;padding:0;display:grid;place-items:center}
@@ -1071,7 +1091,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.73";
+const APP_VERSION="5.1.74";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1583,23 +1603,37 @@ saved(){const m=me();if(!m)return gate();const a=db.articles.filter(x=>x.saves.i
 return`<h1>Saved content</h1><h2 id="u-art">Articles</h2><div class="grid">${a.map(aCard).join("")||'<div class="empty">No saved articles.</div>'}</div><h2 style="margin-top:1.5rem">Discussions</h2>${d.map(dCard).join("")||'<div class="empty">No saved discussions.</div>'}`},
 edit(id){return aePage(id)},
 settings(){if(!isAdmin())return gate();CE=null;LG=null;const s=S();
-const T=(k,l,t="text",x="")=>`<label>${l}</label><input id="s_${k}" type="${t}" value="${esc(s[k])}" ${x}>`;
-const X=(k,l)=>`<label class="row" style="font-weight:600;margin-bottom:.4rem"><input id="s_${k}" type="checkbox" ${s[k]?"checked":""} style="width:auto;margin:0"> ${l}</label>`;
+const H=h=>h?`<small class="hint">${h}</small>`:"";
+const T=(k,l,t="text",x="",h="")=>`<label>${l}</label><input id="s_${k}" type="${t}" value="${esc(s[k])}" ${x}>${H(h)}`;
+const X=(k,l,h="")=>`<label class="swr"><span>${l}${h?`<small>${h}</small>`:""}</span><input id="s_${k}" type="checkbox" class="sw" ${s[k]?"checked":""}></label>`;
 const O=(k,l,o)=>`<label>${l}</label><select id="s_${k}">${o.map(([v,t])=>`<option value="${v}" ${s[k]===v?"selected":""}>${t}</option>`).join("")}</select>`;
-const Z=(t,b)=>`<section class="card" style="margin-bottom:1rem"><h2>${t}</h2>${b}</section>`;
-return`<form class="wide" style="margin:auto" onsubmit="return saveSet(event)"><div class="row"><h1 style="margin-right:auto">Site settings</h1><a href="#/admin">Back to admin</a></div>
-${Z("Branding",T("name","Site name")+T("heroTitle","Homepage headline")+`<label>Homepage description</label><textarea id="s_heroText" rows="3" maxlength="300">${esc(s.heroText)}</textarea>`+`<label>Custom logo (optional)</label><input type="file" id="s_logofile" accept="image/*">`+X("nologo","Remove custom logo and use the default")+T("footer","Footer text")+T("contact","Contact email (shown in the footer and on the legal pages)","email")+T("social","Social links (https URLs separated by commas)"))}
-${Z("Appearance",X("logoColor","Take the brand color from my logo (the color below is then only a backup)")+`<label>Brand color</label><input type="color" id="s_color" value="${esc(s.color)}" style="height:46px;padding:2px">`+`<label>Corner roundness: ${s.radius}px (0 to 28)</label><input type="range" id="s_radius" min="0" max="28" value="${s.radius}">`+O("font","Reading font",[["serif","Classic serif"],["sans","Modern sans"]])+O("theme","Default theme for new visitors",[["auto","Match the device"],["light","Light"],["dark","Dark"]]))}
-${Z("Homepage sections",`<div class="chk">${X("showTiles","Hero illustration tiles")+X("showStats","Live counts")+X("showFeatured","Featured article")+X("showPopular","Popular articles")+X("showCats","Category buttons")+X("showDisc","Latest discussions")+X("showJoin","Join the community box")}</div>`+O("sort","Default article order",[["new","Latest first"],["pop","Most liked first"]]))}
-${Z("How the site works",`<div class="chk">${X("reg","Allow new registrations")+X("comments","Allow article comments")+X("discs","Allow new discussions")+X("msgs","Allow private messages")}</div>`+T("maxLen","Maximum comment length (100 to 5000)","number",'min="100" max="5000"')+T("msgRate","Messages allowed per 10 seconds (1 to 30)","number",'min="1" max="30"'))}
-${Z("Categories",catEd())}
-${Z("Legal pages",lgEd())}
-${Z("Blocked words",wdEd())}
-${Z("Backup",'<p class="meta">Download a copy of your articles, discussions, members list, reports and settings as one file. Keep it somewhere safe.</p><button type="button" onclick="adExport()">Download backup</button>')}
-${Z("Verified members",'<p class="meta">Search for a member and give them a blue badge next to their name.</p><input id="vq" type="search" placeholder="Search by name or @username" oninput="vfind(this.value)" onkeydown="if(event.key===\'Enter\')event.preventDefault()" autocomplete="off"><div id="vl">'+vlist("")+'</div>')}
-${Z("Announcement banner",X("bannerOn","Show the banner")+T("banner","Banner text"))}
-${Z("Site status",X("maint","Maintenance mode: only staff can see the site")+'<p class="meta">Staff can still log in at the login page.</p>')}
-<div class="row"><button>Save settings</button><button type="button" class="g d" onclick="resetSet()">Reset to defaults</button></div></form>`},
+const Z=(t,d,b)=>`<section class="card sc"><header><h2>${t}</h2>${d?`<p>${d}</p>`:""}</header>${b}</section>`;
+const P=(k,b)=>`<div class="sp${SP.t===k?" on":""}" data-p="${k}" role="tabpanel">${b}</div>`;
+const tabs=[["general","General","home"],["appearance","Appearance","tiles"],["community","Community","user"],["content","Content","news"],["safety","Safety","shield"],["data","Data","share"]];
+if(!tabs.some(x=>x[0]===SP.t))SP.t="general";
+return`<form class="wide sf" data-t="${SP.t}" style="margin:auto" onsubmit="return saveSet(event)">
+<div class="sfh"><div><h1>Site settings</h1><p class="meta">Control how your site looks, works and stays safe.</p></div><a href="#/admin">${I("chev",16)}<span>Admin</span></a></div>
+<nav class="stabs" role="tablist" aria-label="Settings sections">${tabs.map(([k,l,ic])=>`<button type="button" role="tab" aria-selected="${SP.t===k}" class="${SP.t===k?"on":""}" data-t="${k}" onclick="spGo('${k}')">${I(ic,18)}<span>${l}</span></button>`).join("")}</nav>
+${P("general",
+Z("Branding","Your site name, logo and the text people see first.",`<div class="sg2">${T("name","Site name")}${T("footer","Footer text")}</div>`+T("heroTitle","Homepage headline")+`<label>Homepage description</label><textarea id="s_heroText" rows="3" maxlength="300">${esc(s.heroText)}</textarea>`+`<label>Custom logo (optional)</label><input type="file" id="s_logofile" accept="image/*">`+X("nologo","Use the default logo","Remove the custom logo you uploaded."))+
+Z("Contact and links","Where members can reach you.",`<div class="sg2">${T("contact","Contact email","email","","Shown in the footer and on the legal pages.")}${T("social","Social links","text","","https links separated by commas.")}</div>`)+
+Z("Announcement banner","A message shown at the top of the site.",X("bannerOn","Show the banner")+T("banner","Banner text"))+
+Z("Site status","Take the site offline while you work on it.",X("maint","Maintenance mode","Only staff can see the site. Staff can still log in at the login page.")))}
+${P("appearance",
+Z("Look and feel","Colors, shape and fonts.",X("logoColor","Take the brand color from my logo","The color below is then only a backup.")+`<div class="sg2"><div><label>Brand color</label><input type="color" id="s_color" value="${esc(s.color)}" style="height:46px;padding:2px"></div><div>${O("theme","Default theme for new visitors",[["auto","Match the device"],["light","Light"],["dark","Dark"]])}</div></div>`+`<label>Corner roundness: <span id="rv">${s.radius}</span>px</label><input type="range" id="s_radius" min="0" max="28" value="${s.radius}" oninput="$('#rv').textContent=this.value">`+O("font","Reading font",[["serif","Classic serif"],["sans","Modern sans"]]))+
+Z("Homepage sections","Choose what appears on the homepage.",X("showTiles","Hero illustration tiles")+X("showStats","Live counts")+X("showFeatured","Featured article")+X("showPopular","Popular articles")+X("showCats","Category buttons")+X("showDisc","Latest discussions")+X("showJoin","Join the community box")+O("sort","Default article order",[["new","Latest first"],["pop","Most liked first"]])))}
+${P("community",
+Z("Member permissions","What members are allowed to do.",X("reg","New registrations","Let new people create accounts.")+X("comments","Article comments")+X("discs","New discussions")+X("msgs","Private messages")+`<div class="sg2">${T("maxLen","Longest comment","number",'min="100" max="5000"',"100 to 5000 characters.")}${T("msgRate","Messages per 10 seconds","number",'min="1" max="30"',"1 to 30.")}</div>`)+
+Z("Verified members","Search for a member and give them a blue badge next to their name.",'<input id="vq" type="search" placeholder="Search by name or @username" oninput="vfind(this.value)" onkeydown="if(event.key===\'Enter\')event.preventDefault()" autocomplete="off"><div id="vl">'+vlist("")+'</div>'))}
+${P("content",
+Z("Categories","Order, color and icon of each category. Hidden ones disappear from menus but old posts keep them.",catEd().replace(/^<p class="meta">[^<]*<\/p>/,""))+
+Z("Legal pages","Terms, Privacy and Guidelines. The last updated date changes when you save.",lgEd().replace(/^<p class="meta">[^<]*<\/p>/,"")))}
+${P("safety",
+Z("Blocked words","Reject posts, comments and replies that contain these words. Staff are not affected.",wdEd().replace(/^<p class="meta">[^<]*<\/p>/,"")))}
+${P("data",
+Z("Backup","Download your articles, discussions, members, reports and settings as one file.",'<button type="button" onclick="adExport()">Download backup</button>')+
+Z("Reset","Put the options on the General, Appearance and Community tabs back to their original values. Categories, legal pages and blocked words are kept.",'<button type="button" class="g d" onclick="resetSet()">Reset to defaults</button>'))}
+<div class="sbar"><span>Changes apply when you save.</span><button>Save settings</button></div></form>`},
 admin(q){return adPage(q)}};
 
 /* ===== Admin dashboard ===== */
@@ -1617,7 +1651,7 @@ const adPill=(t,c)=>`<span class="adp ${c||""}">${t}</span>`;
 const adCount=(k)=>({r:db.reports.filter(r=>r.st==="pending").length}[k]||0);
 function adPage(q){setTimeout(adBar,0);if(!staff())return gate();if(q&&q.get("t")&&q.get("t")!==ad.t){ad.t=q.get("t");ad.q="";ad.n=30}
 if((ad.t==="users"||ad.t==="visitors")&&!isAdmin())ad.t="overview";
-const tabs=adTabs().map(([k,l,ic])=>{const b=k==="reports"?adCount("r"):0;return`<button class="adt${ad.t===k?" on":""}" onclick="adGo('${k}')" aria-label="${l}" title="${l}">${I(ic,22)}${b?`<em>${b}</em>`:""}</button>`}).join("");
+const tabs=adTabs().map(([k,l,ic])=>{const b=k==="reports"?adCount("r"):0;return`<button class="adt${ad.t===k?" on":""}" onclick="adGo('${k}')" aria-label="${l}" title="${l}">${I(ic,22)}<span>${l}</span>${b?`<em>${b}</em>`:""}</button>`}).join("");
 let body="";
 if(ad.t==="overview")body=adOverview()+seedCard();
 else if(ad.t==="visitors"){adVInit();body=`<div id="avw">${adVHtml()}</div>`}
@@ -1626,7 +1660,7 @@ const fl={content:ad.ct==="a"?[["all","All","tiles"],["published","Live","chk"],
 const key=ad.t==="reports"?"rf":ad.t==="users"?"ur":"st";
 const sr=ad.t==="reports"||ad.t==="activity"?"":`<div class="adq">${I("search",18)}<input type="search" placeholder="${ad.t==="users"?"Search name or @username":ad.t==="content"?"Search by title or author":"Search"}" value="${esc(ad.q)}" oninput="adSet('q',this.value)" autocomplete="off"></div>`;
 body=`${tb}${sr}${fl?`<div class="adf adg" style="--n:${fl.length}">${fl.map(([v,l,ic])=>`<button class="adc adt${ad[key]===v?" on":""}" onclick="adSet('${key}','${v}')" aria-label="${l}">${I(ic,20)}<span>${l}</span></button>`).join("")}</div>`:""}${adTools()}<div id="adl">${adList()}</div>`}
-return`<div class="adm"><div class="adh"><h1>Admin</h1><div class="adhb">${isAdmin()?`<button class="g adset" onclick="location.hash='#/settings'" aria-label="Site settings" title="Site settings">${I("gear",22)}</button>`:""}</div></div><div class="adts">${tabs}</div>${body}</div>`}
+return`<div class="adm"><div class="adh"><div><h1>Admin</h1><p class="meta" style="margin:.2rem 0 0">Manage content, members and site settings.</p></div><div class="adhb">${isAdmin()?`<button class="g adset" onclick="location.hash='#/settings'" aria-label="Site settings" title="Site settings">${I("gear",22)}</button>`:""}</div></div><div class="adts">${tabs}</div>${body}</div>`}
 
 function adTools(){const t=ad.t,ok=t==="reports"||t==="users"||(t==="content"&&ad.ct==="a");if(!ok)return"";const ex=t==="users"?"users":t==="content"?"articles":"";
 return`<div class="adtl"><button class="sm ${ad.bulk?"":"g"}" onclick="adBulkT()">${ad.bulk?"Cancel selection":"Select"}</button>${ex?`<button class="sm g" onclick="adCsv('${ex}')">Export CSV</button>`:""}</div>`}
@@ -2032,6 +2066,8 @@ o.maxLen=Math.min(5000,Math.max(100,o.maxLen||1000));o.msgRate=Math.min(30,Math.
 try{const lf=$("#s_logofile").files[0];if(lf){if(!/^image\//.test(lf.type)){toast("Logo must be an image");return false}o.logo=(await up("site","logo.png",await rdb(lf,200,"image/png")))+"?v="+Date.now()}else if($("#s_nologo").checked)o.logo=""}catch(x){toastE(em(x));return false}
 const ns=Object.assign({},db.set,o);if(!await upd("site_settings",{data:ns},"id",1))return false;
 db.set=ns;logA(me().user+" updated site settings");applySet();toast("Settings saved");route();return false}
+let SP={t:"general"};
+function spGo(t){SP.t=t;document.querySelectorAll(".stabs button").forEach(b=>{const o=b.dataset.t===t;b.classList.toggle("on",o);b.setAttribute("aria-selected",o)});document.querySelectorAll(".sp").forEach(x=>x.classList.toggle("on",x.dataset.p===t));const f=$(".sf");if(f)f.dataset.t=t;const b=$(".stabs button.on");if(b&&b.scrollIntoView)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
 let CE=null,LG=null;
 const ceCur=()=>(Array.isArray(S().cats)&&S().cats.length?S().cats:CAT0.map(n=>({n,c:CC0[n][0],i:n,h:0}))).map(x=>({n:x.n,c:x.c,i:x.i||x.n,h:+!!x.h}));
 const noEnter='onkeydown="if(event.key===\'Enter\')event.preventDefault()"';
@@ -2118,7 +2154,7 @@ drop trigger if exists block_words_t on public.articles;
 create trigger block_words_t before insert or update on public.articles
   for each row execute function public.block_words();
 `;
-function wdEd(){const s=S(),w=Array.isArray(s.words)?s.words:[];return`<p class="meta">Posts, comments and replies from members that contain any of these words are rejected. Staff are not affected. One word or phrase per line.</p><label class="row" style="font-weight:600;margin:.4rem 0"><input id="wd_on" type="checkbox" ${s.wordsOn===0?"":"checked"} style="width:auto;margin:0"> Turn the filter on</label><textarea id="wd_x" rows="6" placeholder="One word per line">${esc(w.join("\n"))}</textarea><div class="row" style="margin-top:.8rem"><button type="button" onclick="wdSave()">Save words</button></div><details style="margin-top:1rem"><summary>One-time database setup</summary><p class="meta">The list only works after you run this once in the Supabase SQL editor. It makes the database itself refuse the words, so it cannot be bypassed from the browser.</p><button type="button" class="g" onclick="wdCopy()">Copy SQL</button><pre class="wdsql">${esc(WDSQL)}</pre></details>`}
+function wdEd(){const s=S(),w=Array.isArray(s.words)?s.words:[];return`<p class="meta">Posts, comments and replies from members that contain any of these words are rejected. Staff are not affected. One word or phrase per line.</p><label class="swr"><span>Turn the filter on</span><input id="wd_on" type="checkbox" class="sw" ${s.wordsOn===0?"":"checked"}></label><textarea id="wd_x" rows="6" placeholder="One word per line">${esc(w.join("\n"))}</textarea><div class="row" style="margin-top:.8rem"><button type="button" onclick="wdSave()">Save words</button></div><details style="margin-top:1rem"><summary>One-time database setup</summary><p class="meta">The list only works after you run this once in the Supabase SQL editor. It makes the database itself refuse the words, so it cannot be bypassed from the browser.</p><button type="button" class="g" onclick="wdCopy()">Copy SQL</button><pre class="wdsql">${esc(WDSQL)}</pre></details>`}
 function wdCopy(){navigator.clipboard?navigator.clipboard.writeText(WDSQL).then(()=>toast("SQL copied"),()=>toast("Could not copy. Select the text and copy it.")):toast("Select the text and copy it.")}
 async function wdSave(){if(!isAdmin())return;const list=[...new Set($("#wd_x").value.split(/[\n,]+/).map(x=>x.trim().toLowerCase().replace(/\s+/g," ")).filter(Boolean))];
 if(list.some(x=>x.length<2||x.length>40))return toast("Each word must be 2 to 40 characters");if(list.length>500)return toast("Maximum 500 words");
