@@ -698,7 +698,7 @@ header .mb{margin-right:-.4rem}
 .seg{display:flex;gap:.25rem;padding:.25rem;border-radius:14px;background:color-mix(in srgb,var(--tx) 7%,transparent)}.seg button{flex:1;padding:.55rem .4rem;border:0;border-radius:11px;background:none;color:var(--mu);font-weight:600;font-size:.85rem}.seg button.on{background:var(--sf);color:var(--tx);box-shadow:0 1px 4px #0003}
 .swat{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.swat button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--sf);box-shadow:0 0 0 1px var(--bd)}.swat input[type=color]{width:46px;height:34px;padding:2px;margin:0;border-radius:10px}
 .sbar.dirty{border-color:var(--ac);color:var(--tx)}.sbar.dirty span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:.5rem}
-.sp{display:none}.sp.on{display:block;animation:spin .22s ease}@keyframes spin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spn{display:none}.spn.on{display:block;animation:spin .22s ease}@keyframes spin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sc{margin-bottom:1rem;padding:1.15rem}.sc>header h2{margin:0;font-size:1.08rem}.sc>header p{color:var(--mu);font-size:.86rem;line-height:1.4}
 .sc label:not(.swr){display:block;font-weight:600;font-size:.88rem;margin:.8rem 0 .3rem}.sc .sg2 label:first-child,.sc>header+label{margin-top:0}
 .sc small.hint{display:block;color:var(--mu);font-size:.78rem;margin-top:.3rem}
@@ -1106,7 +1106,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.76";
+const APP_VERSION="5.1.77";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1626,7 +1626,7 @@ const ZI={"Branding":"img","Contact and links":"send","Announcement banner":"bel
 const Z=(t,d,b)=>`<section class="card sc"><header><i class="sci">${I(ZI[t]||"gear",20)}</i><div><h2>${t}</h2>${d?`<p>${d}</p>`:""}</div></header>${b}</section>`;
 const G=(k,l,o)=>`<label>${l}</label><div class="seg" role="group"><input type="hidden" id="s_${k}" value="${esc(s[k])}">${o.map(([v,t])=>`<button type="button" class="${s[k]===v?"on":""}" data-v="${v}" onclick="segSet(this)">${t}</button>`).join("")}</div>`;
 const SW=["#6abd45","#2e7d32","#0288d1","#5e35b1","#e53935","#f57c00","#d81b60","#00897b"];
-const P=(k,b)=>`<div class="sp${SP.t===k?" on":""}" data-p="${k}" role="tabpanel">${b}</div>`;
+const P=(k,b)=>`<div class="spn${SP.t===k?" on":""}" data-p="${k}" role="tabpanel">${b}</div>`;
 const tabs=[["general","General","home"],["appearance","Appearance","tiles"],["community","Community","user"],["content","Content","news"],["safety","Safety","shield"],["data","Data","share"]];
 if(!tabs.some(x=>x[0]===SP.t))SP.t="general";
 return`<form class="wide sf" data-t="${SP.t}" style="margin:auto" onsubmit="return saveSet(event)" oninput="spDirty(event)" onchange="spDirty(event)">
@@ -2087,7 +2087,7 @@ db.set=ns;logA(me().user+" updated site settings");applySet();toast("Settings sa
 function segSet(b){const w=b.parentNode;w.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));w.querySelector("input").value=b.dataset.v;spDirty()}
 function spDirty(e){if(e&&e.target&&e.target.closest&&(e.target.closest("[data-p=content],[data-p=safety],[data-p=data]")||e.target.id==="vq"))return;const b=$(".sbar");if(b&&!b.classList.contains("dirty")){b.classList.add("dirty");const t=b.querySelector("span");if(t)t.textContent="You have unsaved changes"}}
 let SP={t:"general"};
-function spGo(t){SP.t=t;document.querySelectorAll(".stabs button").forEach(b=>{const o=b.dataset.t===t;b.classList.toggle("on",o);b.setAttribute("aria-selected",o)});document.querySelectorAll(".sp").forEach(x=>x.classList.toggle("on",x.dataset.p===t));const f=$(".sf");if(f)f.dataset.t=t;const b=$(".stabs button.on");if(b&&b.scrollIntoView)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
+function spGo(t){SP.t=t;document.querySelectorAll(".stabs button").forEach(b=>{const o=b.dataset.t===t;b.classList.toggle("on",o);b.setAttribute("aria-selected",o)});document.querySelectorAll(".spn").forEach(x=>x.classList.toggle("on",x.dataset.p===t));const f=$(".sf");if(f)f.dataset.t=t;const b=$(".stabs button.on");if(b&&b.scrollIntoView)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
 let CE=null,LG=null;
 const ceCur=()=>(Array.isArray(S().cats)&&S().cats.length?S().cats:CAT0.map(n=>({n,c:CC0[n][0],i:n,h:0}))).map(x=>({n:x.n,c:x.c,i:x.i||x.n,h:+!!x.h}));
 const noEnter='onkeydown="if(event.key===\'Enter\')event.preventDefault()"';
