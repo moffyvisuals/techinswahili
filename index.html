@@ -962,6 +962,30 @@ button.plo{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.plo 
 button.plo.d .pli{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
 .ab button[data-ls].on svg{fill:var(--ac);stroke:var(--ac)}
 .ab{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ===== v5.1.81 listen pill, player and settings ===== */
+.frw{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.fi .lsb{display:inline-flex;align-items:center;gap:.4rem;height:30px;padding:0 .75rem 0 .55rem;border-radius:999px;background:#00000066;border:1px solid #ffffff38;color:#fff;font:700 .78rem "Bricolage Grotesque",system-ui,sans-serif;text-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lsb svg{fill:currentColor;stroke:currentColor;stroke-width:1}
+.fi .lsb.on{background:var(--ac);color:var(--on);border-color:transparent}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;width:16px;height:14px}.eq i{flex:1;background:currentColor;border-radius:1px;animation:eqb .9s ease-in-out infinite}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eqb{0%,100%{height:30%}50%{height:100%}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:70%}}
+.rb svg[viewBox]{overflow:visible}
+#lsp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 72px);width:min(440px,calc(100vw - 20px));z-index:45;display:flex;align-items:center;gap:.6rem;padding:.55rem .5rem .6rem .55rem;border-radius:20px;background:color-mix(in srgb,var(--sf) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--bd);box-shadow:0 10px 30px #0006;color:var(--tx);overflow:hidden}
+#lsp{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+@media(max-width:720px){body.fm #lsp{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 108px)}}
+@media(min-width:721px){#lsp{bottom:18px}}
+.lspg{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);transition:width .3s}
+.lpb{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;padding:0;border:0}
+.lpt{flex:1;min-width:0;display:flex;flex-direction:column}.lpt b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpt small{color:var(--mu);font-size:.76rem}
+.lpi{flex:none;width:40px;height:40px;border-radius:50%;background:none;border:0;padding:0;display:grid;place-items:center;color:var(--tx)}
+.lsw{display:flex;flex-direction:column;gap:1rem;padding:.4rem 1.1rem 1.2rem;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.lsr{display:flex;flex-direction:column;gap:.45rem}.lsr b{font-size:.92rem}
+.lss{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--tx) 7%,transparent)}
+.lss button{flex:1;min-height:42px;border-radius:11px;background:none;border:0;color:var(--tx);font-weight:700;font-size:.9rem;padding:0}.lss button.on{background:var(--ac);color:var(--on)}
+.lsr select{width:100%;min-height:46px}
+.lsn{font-size:.84rem;line-height:1.45;color:var(--mu);padding:.7rem .8rem;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.lsn b{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -1136,7 +1160,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.80";
+const APP_VERSION="5.1.81";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1544,13 +1568,13 @@ const fposter=(x,href)=>{const T=String(x.title||""),n=[...T].length,k=n<=24?14:
 function fslide(i){const A=i.k==="a",x=i.x,uid=A?x.author:x.uid,u=U(uid),m=me(),on=m&&x.likes.includes(m.id),sv=m&&x.saves.includes(m.id),n=A?x.comments.length:x.replies.length,
 fo=m&&(u.followers||[]).includes(m.id),canF=uid!=="seed"&&(!m||m.id!==uid)&&!fo,href="#/"+(A?"article/":"disc/")+x.id,body=A?mdText(x.body).slice(0,400):x.body;
 return`<section class="fs${A&&!x.img?" nt":""}"><div class="fc"><div class="fbg" onclick="ftap(event,'${i.k}','${x.id}')">${A&&!x.img?fposter(x,href):art(x.cat)}${x.img?`<img class="fbb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" aria-hidden="true" onerror="this.remove()"><img class="fff" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>
-<div class="fi"><div class="fu">${ulink(uid,"@"+esc(u.user))}${vb(u)}<span class="meta">· ${ago(x.date)}</span><button type="button" class="fmo" onclick="fMore('${i.k}','${x.id}')" aria-label="More options">${I("dots",22)}</button></div><a href="${href}"><div class="ft">${esc(x.title)}</div><div class="fb2">${esc(cutw(body,170))}${body.length>170?"… <b>more</b>":""}</div></a>${catTag(x.cats||x.cat)}</div></div>
+<div class="fi"><div class="fu">${ulink(uid,"@"+esc(u.user))}${vb(u)}<span class="meta">· ${ago(x.date)}</span></div><a href="${href}"><div class="ft">${esc(x.title)}</div><div class="fb2">${esc(cutw(body,170))}${body.length>170?"… <b>more</b>":""}</div></a><div class="frw">${catTag(x.cats||x.cat)}${lsBtn(i.k,x.id,18,"lsb")}</div></div></div>
 <div class="rail"><div class="ra">${ulink(uid,av(uid,48))}${canF?`<button class="fp" onclick="follow('${uid}')" aria-label="Follow">+</button>`:""}</div>
 <button class="rb ${on?"on":""}${on&&pk2===x.id?" pop":""}" onclick="${A?"likeA":"likeD"}('${x.id}')" aria-label="Like">${I("heart",34)}<span>${x.likes.length}</span></button>
 <button class="rb" onclick="cmOpen('${i.k}','${x.id}')" aria-label="Comments">${I("chat",34)}<span>${n}</span></button>
 <button class="rb ${sv?"on":""}" onclick="${A?"saveA":"saveD"}('${x.id}')" aria-label="Save">${I("bookmark",34)}<span>${x.saves.length}</span></button>
 <button class="rb" onclick="wa('${x.id}','${A?"article":"disc"}')" aria-label="Share">${I("share",34)}<span>Share</span></button>
-${lsBtn(i.k,x.id,34,"rb")}</div></section>`}
+<button class="rb" onclick="fMore('${i.k}','${x.id}')" aria-label="More options">${I("more",34)}<span>More</span></button></div></section>`}
 function ftap(e,k,id){const t=Date.now();if(t-lt<320&&ltid===id){lt=0;const x=(k==="a"?db.articles:db.discs).find(y=>y.id===id),m=me(),el=e.currentTarget,r=el.getBoundingClientRect(),b=document.createElement("div");
 b.className="burst";b.innerHTML=I("heart",96);b.style.left=(e.clientX-r.left-48)+"px";b.style.top=(e.clientY-r.top-48)+"px";el.appendChild(b);setTimeout(()=>b.remove(),700);
 if(!m)need();else if(!x.likes.includes(m.id))setTimeout(()=>(k==="a"?likeA:likeD)(id),500)}else{lt=t;ltid=id}}
@@ -1920,23 +1944,69 @@ async function adAnn(clear){if(!isAdmin())return;const t=clear?"":$("#annt").val
 function bnX(){lsSet("tis-bn",S().bannerId||S().banner);chrome()}
 
 /* ===== v5.1.80: Listen (read aloud) and the post options menu ===== */
+IP.more='<circle cx="12" cy="5" r="2.100" fill="currentColor"/><circle cx="12" cy="12" r="2.100" fill="currentColor"/><circle cx="12" cy="19" r="2.100" fill="currentColor"/>';
 const LSP='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.2 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2"/>',LST='<rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/>';
 const lsIc=(on,z)=>`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on?LST:LSP}</svg>`;
-const LS={id:null,n:0,q:[],t:0};
-const lsBtn=(k,id,z,c)=>{const on=LS.id===id;return`<button type="button" class="${c}${on?" on":""}" data-ls="${id}" onclick="lsPlay('${k}','${id}')" aria-label="Listen"><i class="lsi">${lsIc(on,z)}</i><span class="lsl">${on?"Stop":"Listen"}</span></button>`};
-function lsUi(){document.querySelectorAll("[data-ls]").forEach(b=>{const on=b.dataset.ls===LS.id,sv=b.querySelector("svg"),z=sv?sv.getAttribute("width"):22;b.classList.toggle("on",on);b.querySelector(".lsi").innerHTML=lsIc(on,z);b.querySelector(".lsl").textContent=on?"Stop":"Listen"})}
-function lsStop(){LS.n++;LS.id=null;try{speechSynthesis.cancel()}catch(e){}lsUi()}
-function lsChunks(t){const out=[];String(t).split(/(?<=[.!?…])\s+|\n+/).forEach(x=>{x=x.trim();while(x.length>220){let i=x.lastIndexOf(" ",220);if(i<80)i=220;out.push(x.slice(0,i));x=x.slice(i).trim()}if(x)out.push(x)});return out}
+const EQ='<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>',
+PLI='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>',
+PAI='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.500" y="5" width="4" height="14" rx="1.200"/><rect x="13.500" y="5" width="4" height="14" rx="1.200"/></svg>';
+const LS={id:null,k:"",n:0,q:[],i:0,paused:0,lang:"sw",title:"",warned:0};
+const lsIn=(pill,on,z)=>`<i class="lsi">${pill&&on?EQ:lsIc(on,z)}</i><span class="lsl">${on?"Stop":"Listen"}</span>`;
+const lsBtn=(k,id,z,c)=>{const on=LS.id===id;return`<button type="button" class="${c}${on?" on":""}" data-ls="${id}" data-z="${z}" onclick="lsPlay('${k}','${id}')" aria-label="Listen">${lsIn(c.includes("lsb"),on,z)}</button>`};
+function lsUi(){document.querySelectorAll("[data-ls]").forEach(b=>{const on=b.dataset.ls===LS.id;b.classList.toggle("on",on);b.innerHTML=lsIn(b.classList.contains("lsb"),on,+b.dataset.z||22)});lsBar()}
+/* preferences + voices */
+const lsP=()=>Object.assign({g:"f",r:1,v:""},lsGet("tis-tts",{}));
+const lsSv=o=>lsSet("tis-tts",Object.assign(lsP(),o));
+let LV=[];const lsV=()=>{try{LV=speechSynthesis.getVoices()||[]}catch(e){LV=[]}return LV};
+try{lsV();speechSynthesis.addEventListener("voiceschanged",lsV)}catch(e){}
+const LFEM=/female|woman|zira|hazel|susan|jenny|aria|samantha|victoria|karen|moira|tessa|fiona|catherine|sonia|libby|natasha|zuri|rehema|amy|emma|ava|serena|allison|joanna|ivy|kimberly|salli|heera|veena|lekha|google uk english female/i,
+LMAL=/\bmale\b|\bman\b|david|mark\b|george|guy\b|daniel|alex\b|fred\b|rafiki|daudi|ryan|brian|james|thomas|eric\b|christopher|davis|roger|rishi|hemant|google uk english male/i;
+const LSW=new Set(["RAM","SIM","ESIM","WIFI","LAN","NASA"]);
+const lsNL=l=>String(l||"").toLowerCase().replace("_","-");
+function lsLang(t){const w=t.slice(0,500).toLowerCase().match(/[a-z']+/g)||[],k=new Set(["na","ya","wa","kwa","ni","za","la","katika","kama","hii","huu","hizi","au","pia","sana","kuwa","kila","ambayo","wako","yako","hiyo","hivyo","pamoja","lakini","kuna","bila","kwenye","cha","vya","ili"]);let n=0;w.forEach(x=>{if(k.has(x))n++});return n>=3?"sw":"en"}
+function lsPick(lang,p){const vs=lsV();if(p.v){const v=vs.find(x=>x.voiceURI===p.v||x.name===p.v);if(v)return{v,ex:lsNL(v.lang).startsWith(lang),gm:1}}
+const by=l=>vs.filter(x=>lsNL(x.lang).startsWith(l));let c=by(lang),ex=1;if(!c.length){ex=0;for(const l of lang==="sw"?["it","es","pt","en"]:["en"]){c=by(l);if(c.length)break}}if(!c.length)c=vs.slice(0,1);
+const g=c.find(x=>(p.g==="m"?LMAL:LFEM).test(x.name)&&!(p.g==="m"&&LFEM.test(x.name)));return{v:g||c[0]||null,ex,gm:!!g}}
+/* text cleaning: pauses for headings/lists, no symbols, acronyms spelled out */
+function lsClean(t,sw){return String(t||"").replace(/\{c:#[0-9a-fA-F]{3,6}\|([^}]*)\}/g,"$1").replace(/```[\s\S]*?```/g," ").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/https?:\/\/\S+|www\.\S+/g," ")
+.replace(/^\s{0,3}#{1,6}\s*(.+)$/gm,"$1.").replace(/^\s*>\s?/gm,"").replace(/^\s*(?:[-*•]|\d+[.)])\s+(.+)$/gm,"$1.")
+.replace(/[*_`~|]+/g,"").replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{27BF}\u{FE0F}\u{200D}]/gu," ")
+.replace(/&/g,sw?" na ":" and ").replace(/(\d)\s*%/g,sw?"$1 asilimia":"$1 percent")
+.replace(/\b([A-Z]{2,5})\b/g,m=>LSW.has(m)?m:m.split("").join(" ")).replace(/\b(\d)G\b/g,"$1 G")
+.replace(/\.{3,}|…/g,". ").replace(/[()\[\]{}]/g,", ").replace(/\s[–—-]\s/g,", ").replace(/\//g," ")
+.replace(/[ \t]+/g," ").replace(/\s+([.,;:!?])/g,"$1").replace(/([,;:])\s*(?:[,;:]\s*)+/g,"$1 ").replace(/,\s*([.!?])/g,"$1").replace(/ *\n */g,"\n").replace(/\n{2,}/g,"\n").trim()}
+function lsChunks(t){const a=[];String(t).split(/\n+/).forEach(l=>{l=l.trim();if(!l)return;if(!/[.!?…:;]$/.test(l))l+=".";l.split(/(?<=[.!?…])\s+/).forEach(x=>{x=x.trim();while(x.length>190){let i=x.lastIndexOf(" ",190);if(i<80)i=190;a.push(x.slice(0,i));x=x.slice(i).trim()}if(x)a.push(x)})});
+const o=[];a.forEach(x=>{const l=o[o.length-1];if(l&&l.length+x.length<150)o[o.length-1]=l+" "+x;else o.push(x)});return o}
+function lsUtt(text,lang,p){const sel=lsPick(lang,p),u=new SpeechSynthesisUtterance(text);if(sel.v){u.voice=sel.v;u.lang=sel.v.lang}else u.lang=lang==="sw"?"sw-KE":"en-US";u.rate=p.r;u.pitch=sel.gm?1:(p.g==="m"?.8:1.06);return u}
+function lsGo(i){const t=++LS.n;if(i>=LS.q.length){lsStop();return}LS.i=i;LS.paused=0;lsBar();const u=lsUtt(LS.q[i],LS.lang,lsP());
+u.onend=()=>{if(LS.n===t)lsGo(i+1)};u.onerror=e=>{if(LS.n===t&&e.error!=="interrupted"&&e.error!=="canceled"){lsStop();toast("Could not read this aloud")}};
+try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>{if(LS.n===t)try{speechSynthesis.speak(u)}catch(e){}},40)}
+function lsStop(){LS.n++;LS.id=null;LS.paused=0;try{speechSynthesis.cancel()}catch(e){}lsUi()}
 function lsPlay(k,id){if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance)return toast("Listening is not supported on this browser");
 if(LS.id===id)return lsStop();lsStop();const x=(k==="d"?db.discs:db.articles).find(y=>y.id===id);if(!x)return;
-const txt=x.title+". "+(k==="d"?String(x.body||"").replace(/\s+/g," "):mdText(x.body)),q=lsChunks(txt.replace(/https?:\/\/\S+/g," ")).slice(0,200);if(!q.length)return;
-let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
-const v=vs.find(z=>/^sw([-_]|$)/i.test(z.lang));if(!v&&vs.length)toast("No Swahili voice found on this phone. Add one in Settings > Text-to-speech.");
-const me2=++LS.n;LS.id=id;lsUi();
-const go=i=>{if(LS.n!==me2)return;if(i>=q.length){LS.id=null;lsUi();return}const u=new SpeechSynthesisUtterance(q[i]);u.lang=v?v.lang:"sw-KE";if(v)u.voice=v;u.rate=.95;u.onend=()=>go(i+1);u.onerror=e=>{if(LS.n===me2&&e.error!=="interrupted"&&e.error!=="canceled"){lsStop();toast("Could not read this aloud")}};speechSynthesis.speak(u)};
-go(0)}
+const raw=String(x.title||"")+".\n"+String(x.body||"");LS.lang=lsLang(raw);LS.q=lsChunks(lsClean(raw,LS.lang==="sw")).slice(0,250);if(!LS.q.length)return;
+LS.id=id;LS.k=k;LS.title=x.title;lsUi();
+const go=()=>{if(LS.id!==id)return;const p=lsP(),s=lsPick(LS.lang,p);if(!LS.warned&&LS.lang==="sw"&&!s.ex&&!p.v){LS.warned=1;toast("No Swahili voice on this phone. Tap the gear for tips.")}lsGo(0)};
+lsV().length?go():setTimeout(go,700)}
+function lsTog(){if(!LS.id)return;if(LS.paused){LS.paused=0;lsGo(LS.i)}else{LS.paused=1;LS.n++;try{speechSynthesis.cancel()}catch(e){}lsBar()}}
+function lsBar(){let b=document.getElementById("lsp");if(!LS.id){if(b)b.remove();return}
+if(!b){b=document.createElement("div");b.id="lsp";document.body.appendChild(b)}const p=lsP(),pc=LS.q.length?Math.round(LS.i/LS.q.length*100):0;
+b.innerHTML=`<i class="lspg" style="width:${pc}%"></i><button type="button" class="lpb" onclick="lsTog()" aria-label="${LS.paused?"Resume":"Pause"}">${LS.paused?PLI:PAI}</button><div class="lpt"><b>${esc(LS.title)}</b><small>${LS.paused?"Paused":"Reading"} · ${p.g==="m"?"Male":"Female"} voice · ${p.r}×</small></div><button type="button" class="lpi" onclick="lsSheet()" aria-label="Voice settings">${I("gear",20)}</button><button type="button" class="lpi" onclick="lsStop()" aria-label="Stop">${I("x",20)}</button>`}
+/* settings sheet */
+function lsNote(sel,lang,p){if(!lsV().length)return"No voices were found. This browser may not support listening.";
+if(lang==="sw"&&!sel.ex&&!p.v)return`There is no Swahili voice on this phone, so it reads with <b>${esc(sel.v?sel.v.name:"another voice")}</b>. For the best result install one: Settings, Text-to-speech output, Google, Install voice data, Swahili.`;
+if(!sel.gm&&!p.v)return`This phone has no separate ${p.g==="m"?"male":"female"} voice for this language, so the pitch is adjusted instead. You can pick another voice above.`;
+return`Using <b>${esc(sel.v?sel.v.name:"default voice")}</b>.`}
+function lsBody(){const p=lsP(),vs=lsV(),lang=LS.lang||"sw",sel=lsPick(lang,p),seg=(it,cur,fn)=>`<div class="lss">${it.map(([v,t])=>`<button type="button" class="${String(cur)===String(v)?"on":""}" onclick="${fn}('${v}')">${t}</button>`).join("")}</div>`,
+op=[...vs].sort((a,b)=>(/^sw/i.test(lsNL(b.lang))-/^sw/i.test(lsNL(a.lang)))||a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI||v.name)}" ${p.v&&(p.v===v.voiceURI||p.v===v.name)?"selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join("");
+return`<div class="lsr"><b>Voice</b>${seg([["f","Female"],["m","Male"]],p.g,"lsSetG")}</div><div class="lsr"><b>Speed</b>${seg([[.85,"0.85×"],[1,"1×"],[1.15,"1.15×"],[1.3,"1.3×"]],p.r,"lsSetR")}</div><div class="lsr"><b>Voice on this phone</b><select onchange="lsSetV(this.value)" aria-label="Voice"><option value="">Automatic (best match)</option>${op}</select></div><div class="lsn">${lsNote(sel,lang,p)}</div><button type="button" class="aub" style="width:100%" onclick="lsTest()">Preview voice</button>`}
+function lsSheet(){pkClose(1);const e=document.createElement("div");e.id="pk";e.className="cxs";e.onclick=ev=>{if(ev.target===e)pkClose()};
+e.innerHTML=`<div class="cxb plb" role="dialog" aria-modal="true" aria-label="Listening settings"><div class="cxg"></div><div class="cxh"><b>Listening settings</b><button type="button" onclick="pkClose()" aria-label="Close">${I("x",22)}</button></div><div class="plw lsw" id="lsw">${lsBody()}</div></div>`;document.body.appendChild(e);document.body.style.overflow="hidden"}
+function lsChg(o){lsSv(o);const w=document.getElementById("lsw");if(w){const y=w.scrollTop;w.innerHTML=lsBody();w.scrollTop=y}if(LS.id&&!LS.paused)lsGo(LS.i);else lsBar()}
+const lsSetG=v=>lsChg({g:v,v:""}),lsSetR=v=>lsChg({r:parseFloat(v)||1}),lsSetV=v=>lsChg({v});
+function lsTest(){if(!("speechSynthesis" in window))return;const was=LS.id&&!LS.paused,lang=LS.lang||"sw",u=lsUtt(lang==="sw"?"Karibu kwenye Tech In Swahili. Hii ndiyo sauti itakayosoma makala kwa ajili yako.":"Welcome to Tech In Swahili. This is the voice that will read articles to you.",lang,lsP());
+LS.n++;if(was)u.onend=()=>{if(LS.id)lsGo(LS.i)};try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},40)}
 addEventListener("hashchange",lsStop);addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
-document.addEventListener("scroll",ev=>{if(!LS.id||!ev.target||ev.target.id!=="feed")return;clearTimeout(LS.t);LS.t=setTimeout(()=>{const b=document.querySelector(`[data-ls="${LS.id}"]`);if(!b)return lsStop();const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)lsStop()},250)},true);
 const cpLink=async(k,id)=>{const u=location.origin+"/"+(k==="d"?"d/":"a/")+id;try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){prompt("Copy this link",u)}};
 function fMore(k,id){const A=k==="a",x=(A?db.articles:db.discs).find(y=>y.id===id);if(!x)return;pkClose(1);const uid=A?x.author:x.uid,m=me(),cat=catsOf(x)[0]||"",hid=lsGet("tis-hid",[]),
 e=document.createElement("div");e.id="pk";e.className="cxs";e.onclick=ev=>{if(ev.target===e)pkClose()};
