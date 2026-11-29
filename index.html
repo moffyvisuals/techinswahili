@@ -980,12 +980,21 @@ button.plo.d .pli{background:color-mix(in srgb,var(--er) 18%,transparent);color:
 .pht em,.phb .phs{font-size:.64rem;padding:.2rem .5rem}
 .phc{position:absolute;right:7px;bottom:7px;width:28px;height:28px;border-radius:50%;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;border:0}
 
-/* ---- v5.1.87: admin dashboard card on own profile ---- */
-.pf-db{display:block;text-align:left;margin:.7rem 0 1rem;padding:1rem 1.15rem;border-radius:20px;background:color-mix(in srgb,var(--tx) 9%,var(--sf));color:var(--tx);transition:background .15s,transform .1s}
-.pf-db:hover{background:color-mix(in srgb,var(--tx) 13%,var(--sf))}.pf-db:active{transform:scale(.99)}
-.pf-db b{display:block;font:700 1.12rem "Bricolage Grotesque",sans-serif}
-.pf-db span{display:flex;align-items:center;gap:.5rem;margin-top:.2rem;color:var(--mu);font-size:.98rem}
-.pf-db svg{flex:none;width:20px;height:20px;color:#2bc16b}.pf-db.z svg{color:var(--mu)}
+/* ---- v5.1.88: admin dashboard card on own profile ---- */
+.pf-db{position:relative;display:block;text-align:left;margin:.8rem 0 .6rem;padding:1rem 1.1rem 1.05rem;border-radius:22px;color:var(--tx);overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 20%,var(--sf)) 0%,var(--sf) 72%);border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));transition:transform .15s,border-color .2s}
+.pf-db:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}.pf-db:active{transform:scale(.99)}
+.pf-db .pdh{display:flex;align-items:center;gap:.85rem}
+.pf-db .pdi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
+.pf-db .pdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.pf-db .pdt b{font:700 1.08rem/1.2 "Bricolage Grotesque",sans-serif}
+.pf-db .pds{display:flex;align-items:center;gap:.4rem;color:var(--mu);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-db .pds svg{flex:none;width:16px;height:16px;color:#2bc16b}.pf-db .pds em{font-style:normal;font-weight:700;color:var(--tx)}
+.pf-db.z .pds svg{color:var(--mu)}
+.pf-db .pdc{flex:none;width:20px;height:20px;color:var(--mu)}
+.pf-db .pdb{display:flex;align-items:flex-end;gap:3px;height:38px;margin-top:.9rem}
+.pf-db .pdb i{flex:1;min-height:4px;border-radius:3px;background:color-mix(in srgb,var(--ac) 55%,transparent)}
+.pf-db .pdb i.z{background:color-mix(in srgb,var(--tx) 14%,transparent)}.pf-db .pdb i.t{background:var(--ac)}
+@media(max-width:720px){.ppf .pf>.pf-db{grid-column:1/-1;grid-row:4}.ppf .pf.pdb p.bio{grid-row:5}}
 @media(min-width:721px){.pf>.pf-db{grid-column:2/-1;grid-row:4;margin:6px 0 10px;max-width:60ch}}
 </style>
 </head>
@@ -1129,8 +1138,11 @@ const posts=u=>[...db.discs.filter(d=>d.uid===u.id),...db.articles.filter(a=>a.a
 const row=u=>{const fm=m&&(m.followers||[]).includes(u.id),fg=m&&(u.followers||[]).includes(m.id),ps=posts(u);
 return`<div class="fpr"><div class="fpt"><a href="#/profile/${u.id}">${av(u.id,56)}<div class="fpn"><b>${esc(u.name)}${vb(u)}</b><span>${fm?"Follows you":esc(u.bio?u.bio.slice(0,40):"@"+u.user)}</span></div></a><button class="fb2${fg?" g":""}" onclick="follow('${u.id}')">${fg?"Following":fm?"Follow back":"Follow"}</button><button class="fpx" onclick="fpX('${u.id}')" aria-label="Dismiss">${I("x",20)}</button></div>${ps.length?`<div class="fps">${ps.map(x=>`<a href="#/${x.title&&x.status?"article":"disc"}/${x.id}"><div class="tb">${art(x.cat)}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div></a>`).join("")}</div>`:""}</div>`};
 return`<div class="ep fpg"><div class="ep-h"><button class="ep-bk" onclick="pfBack()" aria-label="Back">${I("back",28)}</button><h1>Find people</h1></div><h2>Suggested accounts</h2>${sh.map(row).join("")||'<div class="empty">No suggestions right now.</div>'}${L.length>sh.length?'<p style="text-align:center"><button class="g" onclick="fpMore()">Show more</button></p>':""}</div>`}
-function pfDash(){const now=Date.now(),lim=30*864e5,all=db.views||[],n=all.filter(v=>{const u=U(v.by);return u&&!u.banned&&now-new Date(v.date)<lim}).length,cap=all.length>=100&&now-new Date(all[all.length-1].date)<lim;
-return`<a class="pf-db${n?"":" z"}" href="#/admin"><b>Your dashboard</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>${n?`${kf(n)}${cap?"+":""} view${n===1&&!cap?"":"s"} in the last 30 days.`:"No views in the last 30 days."}</span></a>`}
+function pfDash(){const now=Date.now(),days=Array(30).fill(0),all=db.views||[];
+all.forEach(v=>{const u=U(v.by);if(!u||u.banned)return;const k=Math.floor((now-new Date(v.date))/864e5);if(k>=0&&k<30)days[29-k]++});
+const n=days.reduce((x,y)=>x+y,0),cap=all.length>=100&&now-new Date(all[all.length-1].date)<30*864e5,mx=Math.max(1,...days),
+bars=days.map((c,i)=>`<i class="${c?(i===29?"t":""):"z"}" style="height:${c?Math.max(16,Math.round(c/mx*100)):10}%"></i>`).join("");
+return`<a class="pf-db${n?"":" z"}" href="#/admin"><span class="pdh"><i class="pdi">${I("chart",22)}</i><span class="pdt"><b>Your dashboard</b><span class="pds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>${n?`<em>${kf(n)}${cap?"+":""}</em> view${n===1&&!cap?"":"s"} in the last 30 days`:"No views in the last 30 days"}</span></span><svg class="pdc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>${n?`<span class="pdb" aria-hidden="true">${bars}</span>`:""}</a>`}
 function vwPage(){const m=me();if(!m)return gate();
 const l=(db.views||[]).map(v=>({v,u:U(v.by)})).filter(x=>x.u&&!x.u.banned).sort((x,y)=>String(y.v.date).localeCompare(String(x.v.date)));
 const now=Date.now(),cn=ms=>l.filter(x=>now-new Date(x.v.date)<ms).length,td=new Date().toDateString(),yd=new Date(now-864e5).toDateString(),sec=x=>{const d=new Date(x.v.date),k=d.toDateString();return k===td?"Today":k===yd?"Yesterday":now-d<6048e5?"This week":"Earlier"};
@@ -1163,7 +1175,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.87";
+const APP_VERSION="5.1.88";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1653,7 +1665,7 @@ const items=so(pf.t==="d"?dl.map(x=>({k:"disc",x})):pf.t==="a"?ar.map(x=>({k:"ar
 const PEI={d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>',a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'},
 PET={d:["No posts yet","Discussions @"+u.user+" starts will show up here."],a:["No articles yet","Articles will show up here."],l:["No likes yet","Posts @"+u.user+" likes will show up here."],s:["Nothing saved yet","Saved posts will show up here."]},
 none=pf.t==="d"&&own?`<div class="empty pf-empty"><div class="pe-ic">${PEI.d}</div><b>Share your first thought</b><span>Start a discussion and let the community join in.</span><a class="btn" href="#/new">Start a discussion</a></div>`:`<div class="empty pf-empty"><div class="pe-ic">${PEI[pf.t]||PEI.d}</div><b>${PET[pf.t]?PET[pf.t][0]:"Nothing here yet"}</b><span>${esc(PET[pf.t]?PET[pf.t][1]:"")}</span></div>`;
-return`<div class="pf"><div class="pf-av">${av(u.id,104)}</div><h1>${esc(u.name)}</h1><div class="un">@${esc(u.user)}${vb(u)}</div>
+return`<div class="pf${own&&isAdmin()&&!pf.ed?" pdb":""}"><div class="pf-av">${av(u.id,104)}</div><h1>${esc(u.name)}</h1><div class="un">@${esc(u.user)}${vb(u)}</div>
 <div class="pf-st"><div role="button" tabindex="0" onclick="statOpen('${id}','fing')"><b>${kf(fing)}</b><span>Following</span></div><div role="button" tabindex="0" onclick="statOpen('${id}','fol')"><b>${kf(fo.length)}</b><span>Followers</span></div><div role="button" tabindex="0" onclick="lkOpen('${id}',${lk})"><b>${kf(lk)}</b><span>Likes</span></div></div>
 ${own?`<div class="pf-bt"><button class="g" onclick="pfEd()">${pf.ed?"Close":"Edit profile"}</button>${isAdmin()?`<button class="g ib" onclick="location.hash='#/settings'" aria-label="Settings">${I("gear",20)}</button>`:""}<button class="g ib" onclick="share()" aria-label="Share profile">${I("share",20)}</button></div>`:`<div class="pf-bt"><button class="fb ${m&&fo.includes(m.id)?"g":""}" onclick="follow('${id}')">${m&&fo.includes(m.id)?"Following":"Follow"}</button><button class="g mg" onclick="location.hash='#/inbox/${id}'">Message</button><button class="g ib sgb${pf.sg?" act":""}" onclick="pfSg()" aria-label="Suggested accounts" aria-expanded="${!!pf.sg}">${I("padd",22)}</button><button class="g rpt" onclick="rep('user','${id}')">Report</button><button class="g ib shr" onclick="share()" aria-label="Share profile">${I("share",20)}</button></div>`}
 ${pfSgHtml(id,own,m)}
