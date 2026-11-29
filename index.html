@@ -1147,7 +1147,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.82";
+const APP_VERSION="5.1.84";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1731,6 +1731,7 @@ return`<div class="adg">${st.map(([t,n,ic,sub,tab],i)=>`<button class="adk${i===
 ${pr?`<button class="ada" onclick="adGo('reports')">${I("flag",20)}<span><b>${pr} report${pr>1?"s":""} waiting for review</b><small>Tap to open the moderation queue</small></span>${I("chev",18)}</button>`:""}
 ${isAdmin()?`<div class="adbx"><h2>Quick controls</h2>${qk("maint","Maintenance mode","Only staff can see the site")+qk("reg","New registrations","Let new people sign up")+qk("bannerOn","Announcement banner","Show the banner text from settings")+qk("comments","Article comments","Allow comments on articles")+qk("discs","New discussions","Allow members to start discussions")+qk("msgs","Private messages","Allow members to message each other")}</div>`:""}
 ${isAdmin()?`<div class="adbx"><h2>Announcement</h2><textarea id="annt" rows="2" maxlength="160" placeholder="Message shown to every visitor at the top of the site">${esc(S().bannerOn?S().banner:"")}</textarea><div class="ada2"><button class="sm" onclick="adAnn()">Publish</button>${S().bannerOn?`<button class="sm g" onclick="adAnn(1)">Remove</button>`:""}</div></div>`:""}<div class="adbx"><h2>Recent activity</h2>${db.log.slice(0,5).map(l=>`<div class="adlg"><span>${esc(l.t)}</span><small>${ago(l.d)}</small></div>`).join("")||'<p class="meta">Nothing yet.</p>'}<button class="g sm" onclick="adGo('activity')">See all activity</button></div>
+${isAdmin()?ogBox():""}
 <h2 class="adh2">Insights</h2>${insights()}`}
 function adArticles(){const q=ad.q.toLowerCase(),l=db.articles.filter(a=>(ad.st==="all"||a.status===ad.st)&&(!q||(a.title+" "+U(a.author).name+" "+U(a.author).user).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date))),sh=l.slice(0,ad.n);
 ad.vis=sh.map(a=>a.id);return (sh.map(a=>`<div class="adr">${ad.bulk?adCk(a.id):""}<a class="adth" href="#/article/${a.id}">${a.img?`<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:art(a.cat)}</a><div class="adm2"><a class="adn" href="#/article/${a.id}">${esc(a.title)}</a><div class="adx">${adPill(a.status==="published"?"Published":a.status==="scheduled"?"Scheduled"+(a.publishAt?" · "+fd(a.publishAt):""):a.status==="archived"?"Archived":"Draft",a.status==="published"?"ok":"")}<span>${esc(catsOf(a).join(", "))}</span><span>${fd(a.date)}</span></div><div class="adx"><span>${I("heart",13)} ${a.likes.length}</span><span>${I("chat",13)} ${a.comments.length}</span><span>${kf(a.views||0)} views</span><span>by ${esc(U(a.author).name)}</span></div><div class="ada2"><a class="sm g btn" href="#/edit/${a.id}">Edit</a><button class="sm g" onclick="adTogA('${a.id}')">${a.status==="published"?"Unpublish":"Publish"}</button><button class="sm g d" onclick="delA('${a.id}')">Delete</button></div></div></div>`).join("")||adEmpty("No articles match."))+adMoreBtn(l.length,sh.length)}
@@ -1861,7 +1862,7 @@ phInit(d.imgs);return`<form class="form dfm" onsubmit="return dcSave(event,'${id
 async function dcSave(e,id){e.preventDefault();const d=db.discs.find(x=>x.id===id),u=me();if(!d||!u||(u.id!==d.uid&&!staff()))return false;
 const f={title:$("#t").value.trim(),cat:$("#c").value,body:$("#b").value.trim()};if(!f.title||!f.body){toast("Title and details are required");return false}
 try{const urls=await phUp("post-images",()=>`${cur}/${Date.now()}-${uid()}.jpg`);f.img=urls[0]||"";if(urls.length>1||(d.imgs&&d.imgs.length>1))f.imgs=urls}catch(x){toastE(em(x));return false}
-if(!await upd("discussions",f,"id",id))return false;Object.assign(d,f);d.imgs=mi({img:f.img,imgs:f.imgs});logA(`${u.user} edited discussion "${f.title}"`);toast("Discussion updated");location.hash="#/disc/"+id;return false}
+if(!await upd("discussions",f,"id",id))return false;Object.assign(d,f);d.imgs=mi({img:f.img,imgs:f.imgs});logA(`${u.user} edited discussion "${f.title}"`);if(f.img)ogMake(f.img);toast("Discussion updated");location.hash="#/disc/"+id;return false}
 
 const auF=(id,ic,ph,ty,ex)=>`<label class="afl">${I(ic,20)}<input id="${id}" type="${ty||"text"}" placeholder="${ph}" ${ex||""}>${ty==="password"?`<button type="button" class="afe" onclick="auEye(this)" aria-label="Show password">${I("eye",20)}</button>`:""}</label>`;
 const auHead=(t,d)=>`<div class="auh"><img src="icon-192.png" alt="" width="64" height="64"><h1>${t}</h1><p>${d}</p></div>`;
@@ -1968,6 +1969,34 @@ async function qcSave(){await qcDraw();const b=await qcBlob();if(!b)return toast
 async function qcShare(){await qcDraw();const b=await qcBlob();if(!b)return toast("Could not make the picture");const x=(QC.k==="d"?db.discs:db.articles).find(y=>y.id===QC.id),u=location.origin+"/"+QC.k+"/"+QC.id,f=new File([b],"tech-in-swahili-quote.png",{type:"image/png"});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.title,text:"\u201C"+QC.text+"\u201D\n"+u});return}}catch(e){if(e&&e.name==="AbortError")return}
 qcSave()}
+
+/* ===== share pictures: a small 1200x630 copy next to each cover so WhatsApp and others always show the photo ===== */
+const ogParse=u=>{const m=String(u||"").match(/^(https?:\/\/[^?#]+\/storage\/v1\/object\/public\/)([^/]+)\/([^?#]+)/);return m?{base:m[1],b:m[2],p:decodeURIComponent(m[3])}:null};
+async function ogMake(url,force){const q=ogParse(url);if(!q||q.p.startsWith("og/"))return 0;
+try{const og=q.base+q.b+"/og/"+q.p.split("/").map(encodeURIComponent).join("/");
+if(!force){try{const h=await fetch(og,{method:"HEAD"});if(h.ok)return 2}catch(e){}}
+const r=await fetch(q.base+q.b+"/"+q.p.split("/").map(encodeURIComponent).join("/"));if(!r.ok)return 0;const im=await createImageBitmap(await r.blob()),W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.fillStyle="#000";x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);if(im.close)im.close();
+let b=null;for(const ql of [.8,.7,.6,.5,.4]){b=await new Promise(ok=>c.toBlob(ok,"image/jpeg",ql));if(b&&b.size<=230000)break}
+if(!b)return 0;await up(q.b,"og/"+q.p,b);return 1}catch(e){return 0}}
+const ogBox=()=>`<div class="adbx"><h2>Share previews</h2><p class="meta">Makes a small picture for every post so WhatsApp and other apps show the photo when a link is shared. Safe to run again.</p><div class="ada2"><button class="sm" id="ogb" onclick="ogAll()">Prepare all posts</button></div></div><div class="adbx"><h2>Photo size</h2><p class="meta">Shrinks every photo stored on your site (covers, post pictures, profile photos) so the site loads faster and uses less storage. Same address, same look, smaller file. Safe to run again.</p><div class="ada2"><button class="sm" id="imb" onclick="imgAll()">Shrink all photos</button></div></div>`;
+async function ogAll(){const b=$("#ogb");if(!b||b.disabled)return;const L=[...db.articles,...db.discs].map(x=>x.img).filter(u=>ogParse(u));b.disabled=true;let n=0,done=0,bad=0;
+const run=async()=>{while(L.length){const u=L.shift(),r=await ogMake(u);done++;if(r===1)n++;else if(!r)bad++;b.textContent="Working "+done+" of "+(done+L.length)}};
+await Promise.all([run(),run()]);b.disabled=false;b.textContent="Prepare all posts";toast(n?n+" share pictures made"+(bad?", "+bad+" failed":""):bad?bad+" could not be made":"All posts are ready")}
+
+/* ===== compress every stored photo in place (same address, smaller file) ===== */
+const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";
+const imgUrls=()=>{const set=new Map,add=u=>{const q=ogParse(u);if(!q||q.p.startsWith("og/")||q.b==="site"||!/\.jpe?g$/i.test(q.p))return;set.set(q.b+"/"+q.p,u.split("?")[0])},rx=/https?:\/\/[^"'()\s<>]+\/storage\/v1\/object\/public\/[^"'()\s<>]+/g;
+for(const x of [...db.articles,...db.discs]){add(x.img);(x.imgs||[]).forEach(add);String(x.body||"").replace(rx,m=>{add(m);return m})}
+db.users.forEach(u=>add(u.photo));return [...set.values()]};
+async function imgShrink(url){const q=ogParse(url);if(!q)return null;const r=await fetch(q.base+q.b+"/"+q.p.split("/").map(encodeURIComponent).join("/"),{cache:"no-store"});if(!r.ok)return null;const src=await r.blob(),before=src.size;if(before<120000)return{before,after:before,skip:1};
+const im=await createImageBitmap(src),mx=q.b==="avatars"?600:1200,k=Math.min(1,mx/Math.max(im.width,1)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(im.close)im.close();
+let best=null;for(const ql of [.82,.76,.7]){const b=await new Promise(ok=>c.toBlob(ok,"image/jpeg",ql));if(!b)continue;best=b;if(b.size<=before*.75)break}
+if(!best||best.size>before*.8)return{before,after:before,skip:1};await up(q.b,q.p,best);return{before,after:best.size}}
+async function imgAll(){const b=$("#imb");if(!b||b.disabled)return;const L=imgUrls();if(!L.length)return toast("No photos found");
+if(!await ask("Shrink "+L.length+" stored photos? Each one keeps its address and looks the same, but the file gets smaller. This replaces the originals and cannot be undone."))return;
+b.disabled=true;const tot=L.length;let done=0,saved=0,changed=0,bad=0;
+const run=async()=>{while(L.length){const u=L.shift();try{const r=await imgShrink(u);if(r&&!r.skip){changed++;saved+=r.before-r.after}else if(!r)bad++}catch(e){bad++}done++;b.textContent="Working "+done+" of "+tot+" · saved "+fmtB(saved)}};
+await Promise.all([run(),run()]);b.disabled=false;b.textContent="Shrink all photos";toast(changed?changed+" photos shrunk, "+fmtB(saved)+" saved"+(bad?", "+bad+" failed":""):bad?bad+" could not be shrunk":"Photos are already small")}
 const cpLink=async(k,id)=>{const u=location.origin+"/"+(k==="d"?"d/":"a/")+id;try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){prompt("Copy this link",u)}};
 function fMore(k,id){const A=k==="a",x=(A?db.articles:db.discs).find(y=>y.id===id);if(!x)return;pkClose(1);const uid=A?x.author:x.uid,m=me(),cat=catsOf(x)[0]||"",hid=lsGet("tis-hid",[]),
 e=document.createElement("div");e.id="pk";e.className="cxs";e.onclick=ev=>{if(ev.target===e)pkClose()};
@@ -2127,7 +2156,7 @@ const d={title:$("#t").value.trim(),cat:$("#c").value,body:$("#b").value.trim()}
 if(db.discs.some(x=>x.uid===cur&&x.title===d.title)){toast("You already posted this");return false}
 const{data,error}=await sb.from("discussions").insert({...d,user_id:cur}).select().single();if(error){toastE(em(error));return false}
 db.discs.push({id:data.id,title:d.title,cat:CL(d.cat)[0]||"",cats:CL(d.cat),body:d.body,img:d.img,imgs:urls,uid:cur,date:data.created_at,likes:[],saves:[],replies:[],views:0,pinned:0,locked:0});
-toast("Discussion posted");location.hash="#/disc/"+data.id;return false}
+if(d.img)ogMake(d.img);toast("Discussion posted");location.hash="#/disc/"+data.id;return false}
 async function delD(id){if(!await ask("Delete this discussion?"))return;if(!await del("discussions","id",id))return;db.discs=db.discs.filter(d=>d.id!==id);logA(`${me().user} deleted discussion ${id}`);location.hash="#/community"}
 async function mod(id,k){const d=db.discs.find(x=>x.id===id),v=!d[k];if(!await upd("discussions",{[k]:v},"id",id))return;d[k]=+v;logA(`${me().user} toggled ${k} on "${d.title}"`);rerender()}
 async function follow(id){if(!need())return;const u=U(id);u.followers=u.followers||[];const on=tgl(u.followers,cur);rerender();
@@ -2158,7 +2187,7 @@ const ex1=id?db.articles.find(x=>x.id===id):null;try{const urls=await phUp("arti
 const r=id?await sb.from("articles").update(f).eq("id",id).select():await sb.from("articles").insert({...f,author:cur}).select();
 if(r.error||!r.data.length){toast(r.error?em(r.error):"Not allowed");return false}
 logA(`${me().user} saved article "${f.title}" (${f.status})`);try{localStorage.removeItem(aeKey())}catch(x){}const row=r.data[0],ex0=db.articles.find(x=>x.id===row.id),na={id:row.id,title:row.title,cat:CL(row.cat)[0]||"",cats:CL(row.cat),body:row.body,img:row.img||"",imgs:mi(row),status:row.status,publishAt:row.publish_at||"",author:row.author||"seed",date:row.created_at,views:row.views||0,seed:row.seed?1:0,likes:ex0?ex0.likes:[],saves:ex0?ex0.saves:[],comments:ex0?ex0.comments:[]};
-if(ex0)Object.assign(ex0,na);else db.articles.unshift(na);toast("Article saved");location.hash="#/article/"+row.id;return false}
+if(ex0)Object.assign(ex0,na);else db.articles.unshift(na);if(f.img)ogMake(f.img);toast("Article saved");location.hash="#/article/"+row.id;return false}
 async function delA(id){if(!await ask("Delete this article?"))return;if(!await del("articles","id",id))return;try{localStorage.removeItem(aeKey())}catch(e){}db.articles=db.articles.filter(a=>a.id!==id);logA(`${me().user} deleted article ${id}`);toast("Article deleted");location.replace("#/articles")}
 async function rep(type,id){if(!need())return;const r=prompt("Reason: spam, harassment, scam, misinformation, other");if(!r||!r.trim())return;
 if(db.reports.some(x=>x.by===cur&&x.target===id))return toast("You already reported this");
