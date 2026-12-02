@@ -1039,6 +1039,17 @@ body.auf main{background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var
 @media(min-width:480px){.aug{grid-template-columns:1fr 1fr}}
 @media(min-width:721px){.au{max-width:460px;margin:1.5rem auto;padding:2rem 1.9rem 1.6rem;border:1px solid var(--bd);border-radius:28px;background:color-mix(in srgb,var(--tx) 3%,transparent);box-shadow:0 24px 70px #0004}}
 @media(prefers-reduced-motion:reduce){.aub.busy:after{animation-duration:2s}}
+/* v5.1.95 auth logo + gate screen */
+.aul{padding:0;background:none;box-shadow:none;border-radius:0;margin-bottom:.9rem}
+.aul img.lg{display:block;width:76px;height:76px;border-radius:0;margin:0;filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--ac) 38%,transparent))}
+.gt{max-width:420px;margin:2.5rem auto 1rem;padding:2rem 1.5rem 1.5rem;text-align:center;border:1px solid var(--bd);border-radius:28px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 62%),color-mix(in srgb,var(--tx) 3%,transparent);box-shadow:0 20px 60px #0003}
+.gti{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 1.1rem;border-radius:22px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);box-shadow:0 8px 28px color-mix(in srgb,var(--ac) 22%,transparent)}
+.gti svg{width:30px;height:30px}
+.gt h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em}
+.gt p{margin:0 auto 1.4rem;max-width:32ch;color:var(--mu);line-height:1.5}
+.gta{display:flex;flex-direction:column;gap:.6rem}
+.gtb{display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 28%,transparent)}
+.gtb.g{background:none;color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
 </style>
 </head>
 <body>
@@ -1219,7 +1230,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.94";
+const APP_VERSION="5.1.95";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -1944,7 +1955,7 @@ try{const urls=await phUp("post-images",()=>`${cur}/${Date.now()}-${uid()}.jpg`)
 if(!await upd("discussions",f,"id",id))return false;Object.assign(d,f);d.imgs=mi({img:f.img,imgs:f.imgs});logA(`${u.user} edited discussion "${f.title}"`);if(f.img)ogMake(f.img);toast("Discussion updated");location.hash="#/disc/"+id;return false}
 
 const auF=(id,ic,ph,ty,ex)=>`<label class="afl">${I(ic,20)}<input id="${id}" name="${id}" type="${ty||"text"}" placeholder="${ph}" aria-label="${ph}" ${ex||""}>${ty==="password"?`<button type="button" class="afe" onclick="auEye(this)" aria-label="Show password">${I("eye",20)}</button>`:""}<span class="afk" aria-hidden="true">${I("check",18)}</span></label>`;
-const auHead=(t,d)=>`<div class="auh"><span class="aul"><img src="icon-192.png" alt="" width="72" height="72"></span><h1>${t}</h1><p>${d}</p></div>`;
+const auHead=(t,d)=>`<div class="auh"><span class="aul"><img class="lg" src="data:," alt="" width="76" height="76"></span><h1>${t}</h1><p>${d}</p></div>`;
 
 /* sign-in forms: one submit at a time, visible progress, Enter always submits, live password and username hints */
 async function auRun(e,fn){e.preventDefault();const f=e.target,b=f.querySelector(".aub");if(!b||b.classList.contains("busy"))return false;b.classList.add("busy");b.setAttribute("aria-busy","true");const er=$("#err");if(er){er.textContent="";er.classList.remove("ok")}
@@ -2184,7 +2195,7 @@ R.editprofile=epPage;R.findpeople=fpPage;R.terms=()=>legalPage('terms');R.privac
 R.explore=function(q){const c=q.get("c")||"",A=pub().filter(a=>!c||catsOf(a).includes(c)).map(x=>({k:"article",x})),D=db.discs.filter(d=>!c||catsOf(d).includes(c)).map(x=>({k:"disc",x})),l=[...A,...D].sort((p,r)=>r.x.date.localeCompare(p.x.date)),
 chip=(v,t)=>`<a class="xc ${c===v?"on":""}" href="#/explore${v?"?c="+encodeURIComponent(v):""}">${v?`<i style="--cd:${cc(v)[0]}"></i>`:""}${esc(t)}</a>`;
 return`<div class="xch">${chip("","All")+CATS.map(v=>chip(v,v)).join("")}</div><div class="xg">${l.map((i,n)=>{const x=i.x,uid=i.k==="article"?x.author:x.uid,u=U(uid),k=cc(x.cat);return`<a class="xt" href="#/${i.k}/${x.id}" style="--d:${Math.min(n,14)*40}ms"><div class="xv ${n===0?"big":"s"+(n%4)}${x.img?"":" np"}" style="--cc:${k[0]}"><div class="xpo"><i class="xic">${cic(x.cat)}</i></div>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="xcat"><i></i>${esc(x.cat)}</span><span class="xl">${I("heart",13)} ${kf(x.likes.length)}</span><div class="xtt">${esc(x.title)}</div></div><div class="xu">${av(uid,22)}<span class="xn">${esc(u.name)}</span>${vb(u)}<span class="xe">${I("eye",14)} ${kf(x.views||0)}</span></div></a>`}).join("")||'<div class="empty">Nothing here yet.</div>'}</div>`};
-function gate(){return`<div class="empty"><h2>Please log in</h2><p>You need an account to see this page.</p><a class="btn" href="#/login">Log in</a></div>`}
+function gate(){const u=me(),lk=I("lock",30);return u?`<div class="gt"><i class="gti">${lk}</i><h2>No access</h2><p>You do not have permission to open this page.</p><div class="gta"><a class="gtb" href="#/">Back to home</a></div></div>`:`<div class="gt"><i class="gti">${lk}</i><h2>Log in to continue</h2><p>${S().reg?"Log in or create a free account to see this page, join discussions and save articles.":"Log in to see this page."}</p><div class="gta"><a class="gtb" href="#/login">Log in</a>${S().reg?'<a class="gtb g" href="#/signup">Create account</a>':""}</div></div>`}
 let wasHome=0;
 function route(){applyCats();const [p,qs]=(location.hash||"#/").slice(2).split("?"),[n,id]=p.split("/"),q=new URLSearchParams(qs||"");
 if(n!=="search"&&n!=="people")sq.v="";
