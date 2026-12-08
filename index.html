@@ -1113,6 +1113,12 @@ body.auf main{background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var
 .sf .sc.cc>header{margin-bottom:0}
 .adbx.inc.cc>.insh{align-items:flex-start;gap:.6rem}.adbx.inc.cc>.insh .cchev{margin-left:0;align-self:flex-start}
 .adbx.inc.cc>.insh .adsg{margin-left:auto}
+
+/* ---- v5.2.0: quote card gets a second type, the cover card ---- */
+.qcm{display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--tx) 8%,transparent);align-self:center}
+.qcm button{height:36px;min-width:96px;padding:0 1.2rem;border:0;border-radius:999px;background:transparent;color:var(--mu);font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.qcm button.on{background:var(--ac);color:var(--on)}
+.qq{display:flex;flex-direction:column;gap:.8rem}.qq[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1293,7 +1299,7 @@ async function doReset(e){e.preventDefault();const p=$("#p").value;if(p.length<8
 function plist(v,max,ctx){const t=v.trim().replace(/^@/,"").toLowerCase(),m=me(),l=db.users.filter(u=>!u.banned&&(!t||u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t))).sort((a,b)=>(b.followers||[]).length-(a.followers||[]).length||a.name.localeCompare(b.name)).slice(0,max||60);
 return l.map(u=>{const fo=u.followers||[],on=m&&fo.includes(m.id);return`<div class="pp"><a href="#/profile/${u.id}" class="row" style="flex:1;flex-wrap:nowrap;gap:.7rem;min-width:0">${av(u.id,48)}<span style="min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)} · ${fo.length} follower${fo.length===1?"":"s"}</span>${u.bio?`<span class="meta" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.bio)}</span>`:""}</span></a>${m&&m.id===u.id?"":`<button class="sm ${on?"g":""}" onclick="follow('${u.id}')">${on?"Following":"Follow"}</button>`}</div>`}).join("")||(ctx==="top"?sem("u","No people found","","sm"):ctx==="tab"?sem("u","No one found"+(t?` for “${esc(v.trim())}”`:""),"Try a name or an @username."):`<div class="empty">No one found${t?` for "${esc(v.trim())}"`:""}.</div>`)}
 function pfind(v){pq=v;$("#pl").innerHTML=plist(v)}
-const APP_VERSION="5.1.100";
+const APP_VERSION="5.2.0";
 const VB='<svg class="vf" viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Verified"><title>Verified</title><circle cx="12" cy="12" r="10" fill="#20a5f6"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',VA=VB.replace('#20a5f6','var(--ac)'),vb=u=>u?(u.role==="admin"?VA:u.verified?VB:""):"";
 function vlist(v){const t=v.trim().replace(/^@/,"").toLowerCase(),l=db.users.filter(u=>t?(u.name.toLowerCase().includes(t)||u.user.toLowerCase().includes(t)):u.verified).slice(0,12);
 return l.map(u=>`<div class="pp">${av(u.id,40)}<span style="flex:1;min-width:0"><b class="ui">${esc(u.name)}</b>${vb(u)}<span class="meta" style="display:block">@${esc(u.user)}</span></span><button type="button" class="sm ${u.verified?"g":""}" onclick="verify('${u.id}')">${u.verified?"Remove badge":"Verify"}</button></div>`).join("")||`<p class="meta">${t?"No member found.":"No verified members yet. Search for a member above."}</p>`}
@@ -2125,9 +2131,9 @@ const qcLines=t=>{const seen=new Set;return qcPlain(t).split(/(?<=[.!?])\s+/).ma
 function qcWrap(c,t,w){const ws=t.split(" "),out=[];let ln="";for(const x of ws){const tt=ln?ln+" "+x:x;if(c.measureText(tt).width>w&&ln){out.push(ln);ln=x}else ln=tt}if(ln)out.push(ln);return out}
 const QLI={};
 async function qcLogo(dk){try{ldMake();for(let i=0;i<30&&!(LD&&LL);i++)await new Promise(r=>setTimeout(r,60));const u=dk?LD:LL;if(!u)return null;if(!QLI[u])QLI[u]=await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});return QLI[u]}catch(e){return null}}
-async function qcDraw(){const cv=$("#qcv");if(!cv)return;const x=(QC.k==="d"?db.discs:db.articles).find(y=>y.id===QC.id);if(!x)return;const T=QT[QC.t],W=1080,H=1350,P=96,c=cv.getContext("2d"),F='"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif';
+async function qcDraw(){const cv=$("#qcv");if(!cv)return;const x=(QC.k==="d"?db.discs:db.articles).find(y=>y.id===QC.id);if(!x)return;const tok=QC.n=(QC.n||0)+1;if(QC.m==="c")return qcCover(cv,x,tok);const T=QT[QC.t],W=1080,H=1350,P=96,c=cv.getContext("2d"),F='"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif';
 cv.width=W;cv.height=H;try{await document.fonts.load('800 60px "Bricolage Grotesque"')}catch(e){}
-const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+if(tok!==QC.n)return;const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
 c.globalAlpha=.10;c.fillStyle=T.ac;c.beginPath();c.arc(W-60,120,360,0,7);c.fill();c.globalAlpha=.06;c.beginPath();c.arc(-80,H-60,330,0,7);c.fill();c.globalAlpha=1;
 {const lm=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255},lg=await qcLogo(lm(T.bg[0])<.5);
 if(lg)c.drawImage(lg,P,P,92,92);else{if(!QIMG){QIMG=await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src="icon-192.png"})}
@@ -2141,17 +2147,55 @@ const by=H-P-150;c.fillStyle=T.ac;c.fillRect(P,by-40,120,6);
 c.fillStyle=T.fg;c.font='700 42px '+F;c.fillText(cutw(U(QC.k==="a"?x.author:x.uid).name,28),P,by+20);
 c.globalAlpha=.72;c.font='500 32px '+F;const tl=qcWrap(c,x.title,w).slice(0,2);tl.forEach((l,i)=>c.fillText(i===1&&qcWrap(c,x.title,w).length>2?l.replace(/\s*\S*$/,"")+"\u2026":l,P,by+66+i*40));
 c.globalAlpha=.55;c.font='600 28px '+F;c.textAlign="right";c.fillText(location.host,W-P,H-P+20);c.textAlign="left";c.globalAlpha=1}
-function qcOpen(k,id,text){pkClose(1);const x=(k==="d"?db.discs:db.articles).find(y=>y.id===id);if(!x)return;QC={k,id,text:text||"",t:+(lsGet("tis-qct",0))||0};const L=qcLines(x.body);if(!QC.text&&L[0])QC.text=L[0];
+/* ----- cover card: article photo on top, title at the bottom, blended into one picture ----- */
+const qcRgb=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]};
+const qcMix=(a,b,t)=>{const p=qcRgb(a),q=qcRgb(b);return"#"+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+async function qcCover(cv,x,tok){const W=1080,H=1350,P=84,PH=Math.round(H*.74),c=cv.getContext("2d"),F='"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif';
+cv.width=W;cv.height=H;try{await document.fonts.load('800 60px "Bricolage Grotesque"')}catch(e){}
+if(tok!==QC.n)return;
+const url=x.img||mi(x)[0]||"",im=url?await new Promise(r=>{const i=new Image;i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=url}):null;
+if(tok!==QC.n)return;
+const col=/^#[0-9a-f]{6}$/i.test(cc(x.cat)[0])?cc(x.cat)[0]:"#455a64";let base=qcMix(col,"#000000",.82);
+if(im){const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(W/iw,PH/ih),dw=iw*sc,dh=ih*sc;c.drawImage(im,(W-dw)/2,(PH-dh)/2,dw,dh);
+try{const d=c.getImageData(0,PH-90,W,90).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=16){r+=d[i];g+=d[i+1];b+=d[i+2];n++}base=qcMix("#"+[r/n,g/n,b/n].map(v=>Math.round(v).toString(16).padStart(2,"0")).join(""),"#000000",.76)}catch(e){}}
+else{const g=c.createLinearGradient(0,0,W,PH);g.addColorStop(0,qcMix(col,"#ffffff",.3));g.addColorStop(.55,col);g.addColorStop(1,qcMix(col,"#000000",.5));c.fillStyle=g;c.fillRect(0,0,W,PH);
+c.globalAlpha=.14;c.fillStyle="#ffffff";c.beginPath();c.arc(W-110,230,400,0,7);c.fill();c.globalAlpha=.08;c.beginPath();c.arc(120,PH-120,320,0,7);c.fill();c.globalAlpha=1}
+/* seamless blend: smooth-stepped fade from the photo into one solid colour, then solid below */
+c.fillStyle=base;c.fillRect(0,PH-1,W,H-PH+1);
+const bl=Math.round(H*.46),y0=PH-bl,g2=c.createLinearGradient(0,y0,0,PH),rgb=qcRgb(base).join(",");
+for(let i=0;i<=16;i++){const t=i/16;g2.addColorStop(t,"rgba("+rgb+","+(t*t*(3-2*t)).toFixed(4)+")")}
+c.fillStyle=g2;c.fillRect(0,y0,W,bl+1);
+const gt=c.createLinearGradient(0,0,0,250);gt.addColorStop(0,"rgba(0,0,0,.5)");gt.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=gt;c.fillRect(0,0,W,250);
+/* brand */
+c.save();c.shadowColor="rgba(0,0,0,.45)";c.shadowBlur=18;
+{const lg=await qcLogo(true);if(tok!==QC.n){c.restore();return}
+if(lg)c.drawImage(lg,P,P,84,84);else{if(!QIMG){QIMG=await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src="icon-192.png"})}
+if(QIMG){c.save();c.beginPath();c.roundRect?c.roundRect(P,P,84,84,20):c.rect(P,P,84,84);c.clip();c.drawImage(QIMG,P,P,84,84);c.restore()}}}
+c.textBaseline="alphabetic";c.fillStyle="#ffffff";c.font="800 40px "+F;c.fillText("Tech In ",P+104,P+56);const tw=c.measureText("Tech In ").width;c.fillStyle="#86dc5a";c.fillText("Swahili",P+104+tw,P+56);c.restore();
+/* title, bottom aligned */
+const title=String(x.title||"").trim(),mw=W-2*P,yEnd=H-P-96,lh=1.1;let fs=100,lines=[];
+for(;fs>=50;fs-=2){c.font="800 "+fs+"px "+F;lines=qcWrap(c,title,mw);if(lines.length<=4&&lines.length*fs*lh<=470)break}
+if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s*\S*$/,"")+"\u2026"}
+c.font="800 "+fs+"px "+F;const ty=yEnd-lines.length*fs*lh;c.fillStyle="#ffffff";c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=14;
+lines.forEach((l,i)=>c.fillText(l,P,ty+fs*.86+i*fs*lh));c.restore();
+/* category pill above the title */
+c.font="700 30px "+F;const lb=cutw(x.cat,26),pw=c.measureText(lb).width+48,py=ty-86;c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(P,py,pw,56,28):c.rect(P,py,pw,56);c.fill();c.fillStyle="#ffffff";c.fillText(lb,P+24,py+38);
+/* footer */
+c.fillStyle="#86dc5a";c.fillRect(P,yEnd+26,96,6);
+c.fillStyle="#ffffff";c.globalAlpha=.92;c.font="700 34px "+F;c.fillText(cutw(U(QC.k==="a"?x.author:x.uid).name,26),P,H-P+8);
+c.globalAlpha=.55;c.font="600 28px "+F;c.textAlign="right";c.fillText(location.host,W-P,H-P+8);c.textAlign="left";c.globalAlpha=1}
+const qcM=m=>{QC.m=m;lsSet("tis-qcm",m);document.querySelectorAll(".qcm button").forEach((b,i)=>b.classList.toggle("on",(i===1)===(m==="c")));const q=document.querySelector(".qq");if(q)q.hidden=m==="c";qcDraw()};
+function qcOpen(k,id,text){pkClose(1);const x=(k==="d"?db.discs:db.articles).find(y=>y.id===id);if(!x)return;QC={k,id,text:text||"",t:+(lsGet("tis-qct",0))||0,m:lsGet("tis-qcm","q")==="c"?"c":"q",n:0};const L=qcLines(x.body);if(!QC.text&&L[0])QC.text=L[0];
 const e=document.createElement("div");e.id="pk";e.className="cxs";e.onclick=ev=>{if(ev.target===e)pkClose()};
-e.innerHTML=`<div class="cxb" role="dialog" aria-modal="true" aria-label="Quote card"><div class="cxg"></div><div class="cxh"><b>Quote card</b><button type="button" onclick="pkClose()" aria-label="Close">${I("x",22)}</button></div><div class="cxl qcw"><canvas id="qcv" class="qcv" aria-label="Preview"></canvas><div class="qcs" role="group" aria-label="Style">${QT.map((t,i)=>`<button type="button" class="${i===QC.t?"on":""}" style="background:linear-gradient(135deg,${t.bg[0]},${t.bg[1]})" onclick="qcT(${i})" aria-label="${t.n}"><i style="background:${t.ac}"></i></button>`).join("")}</div><textarea id="qct" class="qct" rows="3" maxlength="240" placeholder="Type or paste a line" oninput="qcX(this.value)">${esc(QC.text)}</textarea>${L.length?`<div class="qcl"><small>Tap a line from the post</small>${L.map((l,i)=>`<button type="button" onclick="qcL(${i})">${esc(l)}</button>`).join("")}</div>`:""}</div><div class="qcf"><button type="button" class="g" onclick="qcSave()">Save image</button><button type="button" onclick="qcShare()">Share</button></div></div>`;
+e.innerHTML=`<div class="cxb" role="dialog" aria-modal="true" aria-label="Quote card"><div class="cxg"></div><div class="cxh"><b>Quote card</b><button type="button" onclick="pkClose()" aria-label="Close">${I("x",22)}</button></div><div class="cxl qcw"><div class="qcm" role="group" aria-label="Card type"><button type="button" class="${QC.m==="q"?"on":""}" onclick="qcM('q')">Quote</button><button type="button" class="${QC.m==="c"?"on":""}" onclick="qcM('c')">Cover</button></div><canvas id="qcv" class="qcv" aria-label="Preview"></canvas><div class="qq"${QC.m==="c"?" hidden":""}><div class="qcs" role="group" aria-label="Style">${QT.map((t,i)=>`<button type="button" class="${i===QC.t?"on":""}" style="background:linear-gradient(135deg,${t.bg[0]},${t.bg[1]})" onclick="qcT(${i})" aria-label="${t.n}"><i style="background:${t.ac}"></i></button>`).join("")}</div><textarea id="qct" class="qct" rows="3" maxlength="240" placeholder="Type or paste a line" oninput="qcX(this.value)">${esc(QC.text)}</textarea>${L.length?`<div class="qcl"><small>Tap a line from the post</small>${L.map((l,i)=>`<button type="button" onclick="qcL(${i})">${esc(l)}</button>`).join("")}</div>`:""}</div></div><div class="qcf"><button type="button" class="g" onclick="qcSave()">Save image</button><button type="button" onclick="qcShare()">Share</button></div></div>`;
 window.QL=L;document.body.appendChild(e);qcDraw()}
 const qcT=i=>{QC.t=i;lsSet("tis-qct",i);document.querySelectorAll(".qcs button").forEach((b,n)=>b.classList.toggle("on",n===i));qcDraw()};
 const qcX=v=>{QC.text=v;clearTimeout(qcX.t);qcX.t=setTimeout(qcDraw,120)};
 const qcL=i=>{QC.text=QL[i];const t=$("#qct");if(t)t.value=QC.text;qcDraw()};
 const qcBlob=()=>new Promise(r=>$("#qcv").toBlob(r,"image/png"));
-async function qcSave(){await qcDraw();const b=await qcBlob();if(!b)return toast("Could not make the picture");const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tech-in-swahili-quote.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Saved")}
-async function qcShare(){await qcDraw();const b=await qcBlob();if(!b)return toast("Could not make the picture");const x=(QC.k==="d"?db.discs:db.articles).find(y=>y.id===QC.id),u=location.origin+"/"+QC.k+"/"+QC.id,f=new File([b],"tech-in-swahili-quote.png",{type:"image/png"});
-try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.title,text:"\u201C"+QC.text+"\u201D\n"+u});return}}catch(e){if(e&&e.name==="AbortError")return}
+async function qcSave(){await qcDraw();const b=await qcBlob();if(!b)return toast("Could not make the picture");const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=QC.m==="c"?"tech-in-swahili-cover.png":"tech-in-swahili-quote.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Saved")}
+async function qcShare(){await qcDraw();const b=await qcBlob();if(!b)return toast("Could not make the picture");const x=(QC.k==="d"?db.discs:db.articles).find(y=>y.id===QC.id),u=location.origin+"/"+QC.k+"/"+QC.id,f=new File([b],QC.m==="c"?"tech-in-swahili-cover.png":"tech-in-swahili-quote.png",{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.title,text:(QC.m==="c"?x.title:"\u201C"+QC.text+"\u201D")+"\n"+u});return}}catch(e){if(e&&e.name==="AbortError")return}
 qcSave()}
 
 /* ===== share pictures: a small 1200x630 copy next to each cover so WhatsApp and others always show the photo ===== */
